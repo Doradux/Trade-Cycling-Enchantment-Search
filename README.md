@@ -45,13 +45,13 @@ For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat
 
 ## Supported releases
 
-- Forge: 1.20.1, 1.21.1
-- Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.11
-- NeoForge: 1.21.1
+- Forge: 1.20.1, 1.21.1, 1.21.11
+- Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
+- NeoForge: 1.21.1, 1.21.11
 
 All listed targets have passed a clean build and package checks. No Minecraft runtime testing was performed. Use the exact JAR for your Minecraft version and loader from [GitHub Releases](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases). Other targets are tracked in [issue #3](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/issues/3).
 
-Build commands (Java 17 for 1.20.1–1.20.4; Java 21 for 1.20.5+):
+Build commands (Java 17 for 1.20.1–1.20.4; Java 21 for 1.20.5–1.21.11; Java 25 for 26.x):
 
 ```bash
 bash gradlew -p fabric-legacy -Pmc=1.20.2 clean build
@@ -64,6 +64,14 @@ gradle -p fabric-1.21.1 -Pmc=1.21.1 clean build
 gradle -p fabric-1.21.11 clean build
 bash gradlew -p neoforge-1.21.1 clean build
 bash gradlew -p forge-1.21.1 clean build
+# Java 21, Gradle 9.2.1:
+gradle -p neoforge-1.21.11 clean build
+ # Gradle 9.5.1 for Forge 1.21.11:
+gradle -p forge-1.21.11 clean build
+# Java 25, Gradle 9.5.1 (each target built separately):
+for mc in 26.1 26.1.1 26.1.2 26.2 26.3; do
+  gradle -p fabric-26x -Pmc="$mc" clean build
+done
 ```
 
 GitHub Actions builds each supported target and runs the regression checks without launching Minecraft.
