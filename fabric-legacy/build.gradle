@@ -1,0 +1,48 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def targets = [
+    '1.20.2': [dependency:'KQjLNqMe', modmenu:'8.0.1', minimum:'1.20.2-1.0.8', jdk:17],
+    '1.20.4': [dependency:'LIpX6qiq', modmenu:'9.2.0', minimum:'1.20.4-1.0.11', jdk:17]
+]
+def mc = providers.gradleProperty('mc').getOrElse('1.20.4')
+if (!targets.containsKey(mc)) throw new GradleException("Unsupported Minecraft version: " + mc)
+def target = targets[mc]
+base { archivesName = 'trade-cycling-enchantment-search-fabric-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(target.jdk)
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modCompileOnly "maven.modrinth:qpPoAL6m:${target.dependency}"
+    modCompileOnly("com.terraformersmc:modmenu:${target.modmenu}") { transitive = false }
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') { include '**/BookCatalog.java', '**/CycleGate.java', '**/SearchLayout.java' }
+    from('../mc-1.20.2-1.20.4/src/main/java')
+    from('../fabric-1.20.1/src/main/java') { exclude '**/ClientConfig.java' }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') { include 'assets/**', 'logo.png' }
+    inputs.properties(version: project.version, mc: mc, minimum: target.minimum)
+    filesMatching('fabric.mod.json') { expand version: project.version, mc: mc, minimum: target.minimum }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.named('check') { dependsOn 'regressionTest' }
+tasks.named('test') { classpath = files(sourceSets.test.output, sourceSets.main.output) }

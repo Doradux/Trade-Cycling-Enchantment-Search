@@ -1,0 +1,45 @@
+plugins {
+    id 'fabric-loom' version '1.17.21'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+base { archivesName = 'trade-cycling-enchantment-search-fabric-1.21.1' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modCompileOnly 'maven.modrinth:qpPoAL6m:MLsKtoqa'
+    modCompileOnly 'com.terraformersmc:modmenu:11.0.3'
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') {
+        include '**/CycleGate.java', '**/SearchLayout.java'
+    }
+    from('../mc-1.21.1/src/main/java')
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') {
+        include 'assets/**', 'logo.png'
+    }
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand version: project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.named('check') { dependsOn 'regressionTest' }
+// Tests use the dependency-free JavaExec runner, not JUnit.
+tasks.named('test') { enabled = false }
