@@ -7,12 +7,12 @@ import tomllib
 from zipfile import ZipFile
 
 project = Path(__file__).resolve().parent
-artifact = project / 'build/libs/trade-cycling-enchantment-search-forge-1.20.1-1.1.0.jar'
+artifact = project / 'build/libs/trade-cycling-enchantment-search-forge-1.20.1-1.2.0.jar'
 with ZipFile(artifact) as jar:
     metadata = tomllib.loads(jar.read('META-INF/mods.toml').decode())
     mod = metadata['mods'][0]
     assert mod['modId'] == 'trade_search_cycler'
-    assert mod['version'] == '1.1.0'
+    assert mod['version'] == '1.2.0'
     assert mod['authors'] == 'Doradux'
     assert jar.read(mod['logoFile']) == (project / 'src/main/resources/logo.png').read_bytes()
     en = json.loads(jar.read('assets/trade_search_cycler/lang/en_us.json'))

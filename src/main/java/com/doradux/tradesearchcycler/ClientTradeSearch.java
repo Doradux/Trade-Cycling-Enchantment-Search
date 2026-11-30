@@ -9,13 +9,14 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public final class ClientTradeSearch {
     public static void register() {
+        ClientConfig.register();
         MinecraftForge.EVENT_BUS.register(new ClientTradeSearch());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void open(ScreenEvent.Opening event) {
         // Reuse the server's menu and container ID. Respect another mod's custom screen.
-        if (event.getNewScreen() != null && event.getNewScreen().getClass() == MerchantScreen.class
+        if (ClientConfig.enabled() && event.getNewScreen() != null && event.getNewScreen().getClass() == MerchantScreen.class
                 && Minecraft.getInstance().player != null) {
             MerchantScreen original = (MerchantScreen) event.getNewScreen();
             event.setNewScreen(new SearchMerchantScreen(original.getMenu(),

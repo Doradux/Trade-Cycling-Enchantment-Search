@@ -10,6 +10,8 @@ public final class RegressionTests {
     public static void main(String[] args) {
         for (int width : new int[]{320, 384, 400, 421, 422, 427, 480, 640, 854, 960, 1920}) {
             SearchLayout l = SearchLayout.of(width, 276);
+            check(l.merchantX(false, width, 276) == (width - 276) / 2, "collapsed merchant not centered");
+            check(l.merchantX(true, width, 276) == l.merchantX(), "expanded merchant position changed");
             check(l.panelX() >= 0, "panel off left edge: " + width);
             check(l.panelX() + l.panelWidth() <= width, "panel off right edge: " + width);
             check(l.merchantX() >= 0 && l.merchantX() + 276 <= width, "merchant offscreen: " + width);
