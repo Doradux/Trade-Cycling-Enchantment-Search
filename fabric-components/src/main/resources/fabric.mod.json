@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "trade_search_cycler",
+  "version": "${version}",
+  "name": "Trade Cycling: Enchantment Search",
+  "description": "Search and automatically cycle villager trades for an exact enchanted book.",
+  "authors": [
+    "Doradux"
+  ],
+  "license": "MIT",
+  "icon": "logo.png",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": [
+      "com.doradux.tradesearchcycler.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "trade_search_cycler.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.21",
+    "minecraft": "${mc}",
+    "java": ">=21",
+    "trade_cycling": ">=${minimum}"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/Doradux/Trade-Cycling-Enchantment-Search"
+  }
+}

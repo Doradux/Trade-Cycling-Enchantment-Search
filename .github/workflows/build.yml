@@ -44,6 +44,10 @@ jobs:
           path: fabric-1.20.1/build/libs/trade-cycling-enchantment-search-fabric-1.20.1-1.2.0.jar
           if-no-files-found: error
   fabric-1-21-1:
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21', '1.21.1']
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,13 +59,13 @@ jobs:
         with:
           gradle-version: '9.5.1'
       - name: Compile and run regression checks
-        run: gradle -p fabric-1.21.1 clean build --console=plain
+        run: gradle -p fabric-1.21.1 -Pmc=${{ matrix.mc }} clean build --console=plain
       - name: Verify remapped addon
-        run: python3 fabric-1.21.1/verify_artifact.py
+        run: python3 fabric-1.21.1/verify_artifact.py ${{ matrix.mc }}
       - uses: actions/upload-artifact@v4
         with:
-          name: fabric-1.21.1
-          path: fabric-1.21.1/build/libs/trade-cycling-enchantment-search-fabric-1.21.1-1.2.0.jar
+          name: fabric-${{ matrix.mc }}
+          path: fabric-1.21.1/build/libs/trade-cycling-enchantment-search-fabric-${{ matrix.mc }}-1.2.0.jar
           if-no-files-found: error
   neoforge-1-21-1:
     runs-on: ubuntu-latest
@@ -122,4 +126,26 @@ jobs:
         with:
           name: forge-1.21.1
           path: forge-1.21.1/build/libs/trade-cycling-enchantment-search-forge-1.21.1-1.2.0.jar
+          if-no-files-found: error
+  fabric-components:
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.20.5', '1.20.6']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile and run regression checks
+        run: bash gradlew -p fabric-components -Pmc=${{ matrix.mc }} clean build --console=plain
+      - name: Verify remapped addon
+        run: python3 fabric-components/verify_artifact.py ${{ matrix.mc }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-${{ matrix.mc }}
+          path: fabric-components/build/libs/trade-cycling-enchantment-search-fabric-${{ matrix.mc }}-1.2.0.jar
           if-no-files-found: error

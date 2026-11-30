@@ -3,7 +3,9 @@ plugins {
 }
 group = 'com.doradux.tradesearchcycler'
 version = '1.2.0'
-base { archivesName = 'trade-cycling-enchantment-search-fabric-1.21.1' }
+def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
+if (!(mc in ['1.21', '1.21.1'])) throw new GradleException("Unsupported Minecraft version: " + mc)
+base { archivesName = 'trade-cycling-enchantment-search-fabric-' + mc }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 repositories {
     mavenCentral()
@@ -12,7 +14,7 @@ repositories {
     maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
 }
 dependencies {
-    minecraft 'com.mojang:minecraft:1.21.1'
+    minecraft "com.mojang:minecraft:${mc}"
     mappings loom.officialMojangMappings()
     modImplementation 'net.fabricmc:fabric-loader:0.16.14'
     modCompileOnly 'maven.modrinth:qpPoAL6m:MLsKtoqa'
@@ -31,8 +33,8 @@ tasks.named('processResources', ProcessResources).configure {
     from('../src/main/resources') {
         include 'assets/**', 'logo.png'
     }
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand version: project.version }
+    inputs.properties(version: project.version, mc: mc)
+    filesMatching('fabric.mod.json') { expand version: project.version, mc: mc }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.register('regressionTest', JavaExec) {

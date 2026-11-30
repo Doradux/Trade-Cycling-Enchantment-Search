@@ -20,7 +20,7 @@
   ],
   "depends": {
     "fabricloader": ">=0.15.11",
-    "minecraft": "1.21.1",
+    "minecraft": "${mc}",
     "java": ">=21",
     "trade_cycling": ">=1.21.1-1.0.23"
   },
