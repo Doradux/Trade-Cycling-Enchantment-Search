@@ -1,0 +1,73 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def mc = providers.gradleProperty('mc').getOrElse('1.19.4')
+def targets = [
+ '1.18.1': ['3635336','1.18.1-1.0.2','3.0.1'],
+ '1.18.2': ['3669602','1.18.2-1.0.2','3.2.5'],
+ '1.19': ['sZxERsgm','1.19-1.0.5','4.0.6'],
+ '1.19.1': ['Aj39Eyxz','1.19.1-1.0.5','4.0.6'],
+ '1.19.2': ['Hcju6Vth','1.19.2-1.0.15','4.1.2'],
+ '1.19.3': ['1Vt7kBpC','1.19.3-1.0.5','5.0.2'],
+ '1.19.4': ['p9LMGCuc','1.19.4-1.0.5','6.3.1']
+]
+def target = targets[mc]
+if(target == null) throw new GradleException('Unsupported Minecraft ' + mc)
+base { archivesName = 'trade-cycling-enchantment-search-fabric-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+repositories {
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:$mc"
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.15.11'
+    if(mc.startsWith("1.18.")) modCompileOnly "curse.maven:trade-cycling-570431:${target[0]}"
+    else modCompileOnly "maven.modrinth:qpPoAL6m:${target[0]}"
+    modCompileOnly "com.terraformersmc:modmenu:${target[2]}"
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') {
+        include '**/CycleGate.java', '**/SearchLayout.java'
+        if(mc in ['1.19.3','1.19.4']) include '**/BookCatalog.java'
+    }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+if(mc.startsWith('1.18.')) {
+    sourceSets.main.java.setSrcDirs([])
+    sourceSets.main.java.srcDir(sharedJava)
+    sourceSets.main.java.srcDir('src/mc118/java')
+    sourceSets.main.java.srcDir(mc == '1.18.1' ? 'src/mc1181/java' : 'src/mc1182/java')
+} else {
+    sourceSets.main.java.srcDir('src/experimental/java')
+sourceSets.main.java.srcDir(mc == '1.19.4' ? 'src/mc1194/java' : mc == '1.19.3' ? 'src/mc1193/java' : 'src/pre1193/java')
+if(mc in ['1.19.3','1.19.4']) sourceSets.main.java.srcDir('src/post1192/java')
+}
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') {
+        include 'assets/**', 'logo.png'
+    }
+    inputs.properties(version: project.version, mc: mc, tc: target[1])
+    filesMatching('fabric.mod.json') { expand version: project.version, mc: mc, tc: target[1] }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.register('tradeRulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.TradeRulesTests'
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
+tasks.named('test') { classpath = files(sourceSets.test.output, sourceSets.main.output) }
