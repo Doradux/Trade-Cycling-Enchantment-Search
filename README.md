@@ -45,7 +45,7 @@ For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat
 
 ## Supported releases
 
-- Forge: 1.20.1
+- Forge: 1.20.1, 1.21.1
 - Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1
 - NeoForge: 1.21.1
 
@@ -62,6 +62,7 @@ bash gradlew -p fabric-components -Pmc=1.20.6 clean build
 gradle -p fabric-1.21.1 -Pmc=1.21 clean build
 gradle -p fabric-1.21.1 -Pmc=1.21.1 clean build
 bash gradlew -p neoforge-1.21.1 clean build
+bash gradlew -p forge-1.21.1 clean build
 ```
 
 GitHub Actions builds each supported target and runs the regression checks without launching Minecraft.
