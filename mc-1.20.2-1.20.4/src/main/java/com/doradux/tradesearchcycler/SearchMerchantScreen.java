@@ -367,7 +367,6 @@ final class SearchMerchantScreen extends MerchantScreen {
     @Override
     protected void containerTick() {
         super.containerTick();
-        if (search != null) search.tick();
         if (running) {
             gate.tick();
             updateSearch();
