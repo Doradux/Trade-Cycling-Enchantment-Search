@@ -27,12 +27,15 @@ dependencies {
 }
 def sharedJava = tasks.register('syncSharedJava', Sync) {
     from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java' }
-    from('../mc-1.20.5-1.20.6/src/main/java')
+    from('../mc-1.20.5-1.20.6/src/main/java') { exclude '**/SearchMerchantScreen.java' }
+    from('../fabric-1.20.1/src/experimental/java') { exclude '**/SearchMerchantScreen.java', '**/TradeCatalog.java', '**/VanillaMapListingMixin.java' }
+    from('src/profession/java')
     from('../fabric-1.20.1/src/main/java') { exclude '**/ClientConfig.java' }
     into layout.buildDirectory.dir('generated/shared-java')
 }
 sourceSets.main.java.srcDir(sharedJava)
 sourceSets.test.java.srcDir('../src/test/java')
+sourceSets.test.java.srcDir('../fabric-1.20.1/src/test/java')
 tasks.named('processResources', ProcessResources).configure {
     from('../src/main/resources') { include 'assets/**', 'logo.png' }
     inputs.properties(version: project.version, mc: mc, minimum: target.minimum)
@@ -44,5 +47,10 @@ tasks.register('regressionTest', JavaExec) {
     classpath = files(sourceSets.test.output, sourceSets.main.output)
     mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
 }
-tasks.named('check') { dependsOn 'regressionTest' }
+tasks.register('tradeRulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.TradeRulesTests'
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
 tasks.named('test') { classpath = files(sourceSets.test.output, sourceSets.main.output) }
