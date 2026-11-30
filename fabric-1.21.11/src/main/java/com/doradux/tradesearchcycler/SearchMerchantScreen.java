@@ -3,6 +3,7 @@ package com.doradux.tradesearchcycler;
 import de.maxhenkel.tradecycling.gui.CycleTradesButton;
 import net.minecraft.util.Util;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.GuiGraphics;
@@ -420,9 +421,9 @@ final class SearchMerchantScreen extends MerchantScreen {
     private final class BookButton extends AbstractButton {
         private BookCatalog.Book book;
         BookButton(int x, int y, int width) { super(x, y, width, 20, Component.empty()); }
-        @Override public void onPress() { if (book != null) select(book); }
+        @Override public void onPress(InputWithModifiers input) { if (book != null) select(book); }
         @Override protected void updateWidgetNarration(NarrationElementOutput output) { defaultButtonNarrationText(output); }
-        @Override public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        @Override public void renderContents(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
             if (book == null) return;
             boolean chosen = selected != null && selected.id().equals(book.id()) && selected.level() == book.level();
             int background = isHoveredOrFocused() ? 0xFF394F44 : chosen ? 0xFF30463C : 0xFF25312D;

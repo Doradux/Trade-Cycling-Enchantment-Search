@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Consume search keystrokes before the upstream Trade Cycling key binding. */
 @Mixin(value = KeyboardHandler.class, priority = 1100)
 public abstract class KeyboardSearchMixin {
-    @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "keyPress(JILnet/minecraft/client/input/KeyEvent;)V", at = @At("HEAD"), cancellable = true)
     private void tradeSearch$consumeSearchKeys(long window, int action, KeyEvent event, CallbackInfo ci) {
         Minecraft mc = Minecraft.getInstance();
-        if (window == mc.getWindow().getWindow() && action != GLFW.GLFW_RELEASE
+        if (window == mc.getWindow().handle() && action != GLFW.GLFW_RELEASE
                 && mc.screen instanceof SearchMerchantScreen screen && screen.handleSearchKey(event)) {
             ci.cancel();
         }
