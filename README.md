@@ -43,6 +43,27 @@ The Forge 1.20.1 JAR will be generated in `build/libs/`.
 
 For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat -p fabric-1.20.1 build`). Its remapped JAR is generated in `fabric-1.20.1/build/libs/`. Use Trade Cycling 1.20.1-1.0.18 or newer for the same loader. Quilt is a potential compatibility target, not runtime-tested.
 
+## Supported releases
+
+- Forge: 1.20.1
+- Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1
+- NeoForge: 1.21.1
+
+All listed targets have passed a clean build and package checks. No Minecraft runtime testing was performed. Use the exact JAR for your Minecraft version and loader from [GitHub Releases](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases). Other targets are tracked in [issue #3](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/issues/3).
+
+Build commands (Java 17 for 1.20.1–1.20.4; Java 21 for 1.20.5+):
+
+```bash
+bash gradlew -p fabric-legacy -Pmc=1.20.2 clean build
+bash gradlew -p fabric-legacy -Pmc=1.20.4 clean build
+bash gradlew -p fabric-components -Pmc=1.20.5 clean build
+bash gradlew -p fabric-components -Pmc=1.20.6 clean build
+# Requires Gradle 9.5.1 for Loom 1.17.21:
+gradle -p fabric-1.21.1 -Pmc=1.21 clean build
+gradle -p fabric-1.21.1 -Pmc=1.21.1 clean build
+bash gradlew -p neoforge-1.21.1 clean build
+```
+
 GitHub Actions builds each supported target and runs the regression checks without launching Minecraft.
 
 ***
