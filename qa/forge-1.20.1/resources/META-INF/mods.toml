@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="doradux_forge_probe"
+version="1.0.0"
+displayName="Trade Cycling local runtime probe"
+[[dependencies.doradux_forge_probe]]
+modId="trade_search_cycler"
+mandatory=true
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="CLIENT"

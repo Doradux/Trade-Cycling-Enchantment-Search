@@ -1,0 +1,20 @@
+{
+  "minecraft": "1.20.1",
+  "loader": "forge",
+  "forge_version": "47.4.22",
+  "upstream_id": "W1h55dwF",
+  "upstream_version": "1.0.18",
+  "file": "trade-cycling-enchantment-search-forge-1.20.1-1.2.0.jar",
+  "sha256": "3cd72b4b7d47ed9331d191c8b483a7beafd6b5622e54f90f430ee6c1b8bb675d",
+  "build": "passed",
+  "runtime": "pending",
+  "status": "passed",
+  "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only",
+  "exit_code": 0,
+  "seconds": 41.7,
+  "shutdown": "window-close",
+  "log": "C:\\Users\\kakyg\\TradeCyclingTest\\forge-runtime-audit\\instances\\1.20.1\\stdout.log",
+  "dependencies": [
+    "W1h55dwF"
+  ]
+}

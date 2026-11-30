@@ -1,0 +1,17 @@
+// Independent local test artifact, not part of assemble or the production mod.
+sourceSets {
+    forgeProbe {
+        java.srcDir 'qa/forge-1.20.1/java'
+        resources.srcDir 'qa/forge-1.20.1/resources'
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+tasks.register('forgeProbeJar', Jar) {
+    dependsOn tasks.named('forgeProbeClasses')
+    from sourceSets.forgeProbe.output
+    archiveBaseName = 'local-forge-runtime-probe'
+    archiveVersion = '1.0.0'
+}
+reobf { forgeProbeJar {} }
+tasks.named('forgeProbeJar') { finalizedBy 'reobfForgeProbeJar' }

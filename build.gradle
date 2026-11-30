@@ -57,6 +57,8 @@ tasks.named('test') {
     classpath = files(sourceSets.test.output, sourceSets.main.output)
 }
 
+apply from: 'qa/forge-probe.gradle'
+
 jar {
     manifest {
         attributes([
