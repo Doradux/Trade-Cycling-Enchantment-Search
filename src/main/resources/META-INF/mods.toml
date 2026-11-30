@@ -9,8 +9,8 @@ displayName="Trade Cycling: Enchantment Search"
 authors="Doradux"
 logoFile="logo.png"
 description='''
-Enchanted book search with real item previews, a left-hand catalogue and an
-animated attempt counter. Supports tradeable vanilla and modded enchantments.
+Profession-specific trade search with real item previews, tier locking and an
+animated attempt counter. Supports accessible vanilla and modded trade tables.
 Created by Doradux for Minecraft Forge 1.20.1. Requires Trade Cycling.
 '''
 displayTest="IGNORE_SERVER_VERSION"

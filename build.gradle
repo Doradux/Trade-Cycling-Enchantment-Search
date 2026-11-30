@@ -15,6 +15,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
 }
 
 repositories {
@@ -44,7 +45,14 @@ tasks.register('regressionTest', JavaExec) {
     classpath = files(sourceSets.test.output, sourceSets.main.output)
     mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
 }
-tasks.named('check') { dependsOn 'regressionTest' }
+sourceSets.test.java.srcDir('fabric-1.20.1/src/test/java')
+
+tasks.register('tradeRulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.TradeRulesTests'
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
 tasks.named('test') {
     classpath = files(sourceSets.test.output, sourceSets.main.output)
 }

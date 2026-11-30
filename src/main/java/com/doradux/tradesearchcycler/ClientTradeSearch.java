@@ -3,6 +3,7 @@ package com.doradux.tradesearchcycler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -11,6 +12,19 @@ public final class ClientTradeSearch {
     public static void register() {
         ClientConfig.register();
         MinecraftForge.EVENT_BUS.register(new ClientTradeSearch());
+    }
+
+    // Forge fires these events during the client's actual entity interaction.
+    @SubscribeEvent
+    public void interact(PlayerInteractEvent.EntityInteract event) {
+        if (event.getEntity() == Minecraft.getInstance().player)
+            MerchantContext.remember(event.getTarget());
+    }
+
+    @SubscribeEvent
+    public void interactSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (event.getEntity() == Minecraft.getInstance().player)
+            MerchantContext.remember(event.getTarget());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

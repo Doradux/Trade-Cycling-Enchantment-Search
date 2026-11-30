@@ -3,6 +3,10 @@ package com.doradux.tradesearchcycler;
 import de.maxhenkel.tradecycling.TradeCyclingClientMod;
 import de.maxhenkel.tradecycling.gui.CycleTradesButton;
 import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -28,9 +32,14 @@ public final class SearchMerchantScreen extends MerchantScreen {
     private final List<AbstractWidget> panelWidgets = new ArrayList<>();
     private final List<BookButton> rows = new ArrayList<>();
     private final CycleGate gate = new CycleGate();
-    private List<BookCatalog.Book> catalog = List.of();
-    private List<BookCatalog.Book> filtered = List.of();
-    private BookCatalog.Book selected;
+    private List<TradeCatalog.Entry> catalog = List.of();
+    private final TradePalette palette = new TradePalette();
+    private Villager villager;
+    private MerchantOffers lastOffers;
+    private boolean catalogueInitialized, catalogueIncomplete;
+    private int lastMerchantLevel = -1, lastMerchantXp = -1;
+    private List<TradeCatalog.Entry> filtered = List.of();
+    private TradeCatalog.Entry selected;
     private EditBox search;
     private Button previous, next, stop, toggle;
     private SearchLayout layout;
@@ -65,10 +74,15 @@ public final class SearchMerchantScreen extends MerchantScreen {
         }
         panelWidgets.clear();
         rows.clear();
-        catalog = BookCatalog.build();
+        if (!catalogueInitialized) {
+            villager = MerchantContext.consume();
+            palette.load(villager);
+            rebuildCatalog();
+            catalogueInitialized = true;
+        }
         int x = layout.panelX(), w = layout.panelWidth();
-        search = new EditBox(font, x + 8, topPos + 25, w - 16, 18, tr("search"));
-        search.setHint(tr("search"));
+        search = new EditBox(font, x + 8, topPos + 25, w - 16, 18, tr("trade_search"));
+        search.setHint(tr("trade_search"));
         search.setMaxLength(100);
         search.setTextColor(INK);
         search.setResponder(this::filter);
@@ -136,7 +150,7 @@ public final class SearchMerchantScreen extends MerchantScreen {
     }
 
     private void filter(String query) {
-        String needle = BookCatalog.normalize(query);
+        String needle = TradeCatalog.normalize(query);
         filtered = catalog.stream().filter(book -> book.searchText().contains(needle)).toList();
         offset = 0;
         updateRows();
@@ -148,6 +162,10 @@ public final class SearchMerchantScreen extends MerchantScreen {
         updateRows();
     }
 
+    private boolean entryLocked(TradeCatalog.Entry entry) {
+        return !TradeRules.canCycle(entry.level(), menu.getTraderLevel(), menu.getTraderXp());
+    }
+
     private void updateRows() {
         if (search == null || previous == null) return;
         search.visible = panelOpen;
@@ -155,7 +173,7 @@ public final class SearchMerchantScreen extends MerchantScreen {
             BookButton row = rows.get(i);
             row.book = offset + i < filtered.size() ? filtered.get(offset + i) : null;
             row.visible = panelOpen && row.book != null;
-            row.active = row.visible;
+            row.active = row.visible && !entryLocked(row.book);
             row.setMessage(row.book == null ? Component.empty() : Component.literal(row.book.label()));
         }
         previous.visible = next.visible = panelOpen;
@@ -183,29 +201,43 @@ public final class SearchMerchantScreen extends MerchantScreen {
         graphics.pose().translate(0, 0, 400);
         int x = layout.panelX(), w = layout.panelWidth();
         frame(graphics, x, topPos, w, imageHeight);
-        graphics.drawString(font, font.plainSubstrByWidth(tr("books").getString(), w - 32),
+        graphics.drawString(font, font.plainSubstrByWidth(tr("trade_title").getString(), w - 32),
                 x + 8, topPos + 9, INK, false);
         graphics.drawString(font, tr("available", filtered.size()), x + 8, topPos + 47, MUTED, false);
         String page = filtered.isEmpty() ? "0 / 0"
                 : (offset + 1) + "–" + Math.min(offset + ROWS, filtered.size()) + " / " + filtered.size();
         graphics.drawCenteredString(font, page, x + w / 2, topPos + imageHeight - 17, MUTED);
         if (filtered.isEmpty()) {
-            graphics.drawWordWrap(font, tr("no_results"), x + 10, topPos + 72, w - 20, MUTED);
+            graphics.drawWordWrap(font, tr("trade_no_results"), x + 10, topPos + 72, w - 20, MUTED);
         }
         renderBadge(graphics);
         for (AbstractWidget widget : panelWidgets) widget.render(graphics, mouseX, mouseY, partialTick);
         toggle.render(graphics, mouseX, mouseY, partialTick);
         for (BookButton row : rows) {
-            if (row.visible && row.isHoveredOrFocused() && row.book != null) {
-                // Use actual stack tooltips, including mod-provided enchantment descriptions.
-                graphics.renderTooltip(font, row.book.icon(), mouseX, mouseY);
+            if (row.visible && row.book != null && mouseX >= row.getX() && mouseX < row.getX() + row.getWidth()
+                    && mouseY >= row.getY() && mouseY < row.getY() + row.getHeight()) {
+                List<Component> details = new ArrayList<>(row.book.icon().getTooltipLines(Minecraft.getInstance().player, TooltipFlag.Default.NORMAL));
+                details.add(tr("trade_cost", row.book.costA().getCount(), row.book.costA().getHoverName()));
+                if (!row.book.costB().isEmpty()) details.add(tr("trade_cost", row.book.costB().getCount(), row.book.costB().getHoverName()));
+                if (row.book.level() > 1) details.add(tr("trade_locked", Component.translatable("merchant.level." + row.book.level())));
+                else if (row.book.level() == 0) details.add(tr("trade_unknown_level"));
+                else if (entryLocked(row.book)) details.add(tr("trade_experienced"));
+                else details.add(tr("trade_level_one"));
+                if (row.book.icon().is(net.minecraft.world.item.Items.FILLED_MAP)) details.add(tr("trade_map_conditional"));
+                graphics.renderComponentTooltip(font, details, mouseX, mouseY);
                 break;
             }
+        }
+        if (mouseX >= x + 8 && mouseX < x + w - 24 && mouseY >= topPos + 3 && mouseY < topPos + 22) {
+            List<Component> info = new ArrayList<>();
+            info.add(tr("trade_profession", getTitle()));
+            if (catalogueIncomplete || !Minecraft.getInstance().hasSingleplayerServer()) info.add(tr("trade_catalogue_partial"));
+            graphics.renderComponentTooltip(font, info, mouseX, mouseY);
         }
         if (mouseX >= x && mouseX < x + w && mouseY >= badgeY && mouseY < badgeY + badgeHeight) {
             List<Component> lines = new ArrayList<>();
             if (selected != null) lines.add(Component.literal(selected.label()));
-            lines.add(tr("help." + state));
+            lines.add(tr("trade_help." + state));
             graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
         }
         graphics.pose().popPose();
@@ -215,7 +247,7 @@ public final class SearchMerchantScreen extends MerchantScreen {
         int x = layout.panelX(), w = layout.panelWidth();
         frame(graphics, x, badgeY, w, badgeHeight);
         int color = found ? ACCENT : running ? 0xFFEACD85 : MUTED;
-        graphics.drawString(font, tr(state), x + 8, badgeY + 6, color, false);
+        graphics.drawString(font, tr(state.equals("idle") || state.equals("found") ? "trade_state." + state : state), x + 8, badgeY + 6, color, false);
         if (badgeHeight >= 48) {
             float pulse = Math.max(0, 1f - (Util.getMillis() - lastAttemptMillis) / 220f);
             smallText(graphics, Integer.toString(gate.attempts()), x + 8, badgeY + 23, INK, 1.25f + pulse * 0.15f);
@@ -235,10 +267,10 @@ public final class SearchMerchantScreen extends MerchantScreen {
 
     private void frame(GuiGraphics g, int x, int y, int w, int h) {
         g.fill(x + 2, y + 2, x + w + 2, y + h + 2, 0x66000000);
-        g.fill(x, y, x + w, y + h, 0xFF131B1A);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF26332F);
-        g.fill(x + 2, y + 2, x + w - 2, y + h - 2, 0xFF1B2522);
-        g.fill(x + 2, y + 2, x + w - 2, y + 3, 0xFF668576);
+        g.fill(x, y, x + w, y + h, palette.color(0.13f, 0x101010));
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, palette.color(0.35f, 0x252525));
+        g.fill(x + 2, y + 2, x + w - 2, y + h - 2, palette.color(0.24f, 0x191919));
+        g.fill(x + 2, y + 2, x + w - 2, y + 3, palette.color(0.65f, 0x777777));
     }
 
     private void smallText(GuiGraphics g, String text, int x, int y, int color, float scale) {
@@ -257,7 +289,7 @@ public final class SearchMerchantScreen extends MerchantScreen {
             return true;
         }
         if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
-            if (!filtered.isEmpty()) select(filtered.get(offset));
+            filtered.stream().skip(offset).limit(ROWS).filter(e -> !entryLocked(e)).findFirst().ifPresent(this::select);
             return true;
         }
         if (key == GLFW.GLFW_KEY_DOWN || key == GLFW.GLFW_KEY_PAGE_DOWN) { page(ROWS); return true; }
@@ -348,9 +380,17 @@ public final class SearchMerchantScreen extends MerchantScreen {
         return super.mouseScrolled(x, y, delta);
     }
 
-    private void select(BookCatalog.Book book) {
-        if (!book.enchantment().isTradeable()) {
-            catalog = BookCatalog.build();
+    private void rebuildCatalog() {
+        var result = TradeCatalog.build(villager, menu.getOffers());
+        catalog = result.entries();
+        catalogueIncomplete = result.incomplete();
+        lastOffers = menu.getOffers();
+    }
+
+    private void select(TradeCatalog.Entry book) {
+        if (entryLocked(book)) return;
+        if (book.book() != null && !book.book().enchantment().isTradeable()) {
+            rebuildCatalog();
             filter(search.getValue());
             return;
         }
@@ -369,6 +409,19 @@ public final class SearchMerchantScreen extends MerchantScreen {
     protected void containerTick() {
         super.containerTick();
         if (search != null) search.tick();
+        if (catalogueInitialized && lastOffers != menu.getOffers()) {
+            catalog = TradeCatalog.withObserved(catalog, menu.getOffers());
+            lastOffers = menu.getOffers();
+            String needle = TradeCatalog.normalize(search.getValue());
+            filtered = catalog.stream().filter(e -> e.searchText().contains(needle)).toList();
+            offset = Math.min(offset, Math.max(0, ((filtered.size() - 1) / ROWS) * ROWS));
+            updateRows();
+        }
+        if (lastMerchantLevel != menu.getTraderLevel() || lastMerchantXp != menu.getTraderXp()) {
+            lastMerchantLevel = menu.getTraderLevel();
+            lastMerchantXp = menu.getTraderXp();
+            updateRows();
+        }
         if (running) {
             gate.tick();
             updateSearch();
@@ -378,7 +431,7 @@ public final class SearchMerchantScreen extends MerchantScreen {
     private void updateSearch() {
         if (!running || selected == null) return;
         var offers = menu.getOffers();
-        if (!selected.enchantment().isTradeable()) { stopSearch("unavailable"); return; }
+        if (entryLocked(selected) || (selected.book() != null && !selected.book().enchantment().isTradeable())) { stopSearch("unavailable"); return; }
         if (gate.pending(offers)) {
             if (gate.timedOut(offers)) {
                 gate.expire();
@@ -386,7 +439,7 @@ public final class SearchMerchantScreen extends MerchantScreen {
             }
             return;
         }
-        if (BookCatalog.contains(offers, selected)) {
+        if (TradeCatalog.contains(offers, selected)) {
             found = true;
             stopSearch("found");
             return;
@@ -413,26 +466,37 @@ public final class SearchMerchantScreen extends MerchantScreen {
     @Override
     public void removed() {
         running = false;
+        palette.close();
         super.removed();
     }
 
     private final class BookButton extends AbstractButton {
-        private BookCatalog.Book book;
+        private TradeCatalog.Entry book;
         BookButton(int x, int y, int width) { super(x, y, width, 20, Component.empty()); }
         @Override public void onPress() { if (book != null) select(book); }
         @Override protected void updateWidgetNarration(NarrationElementOutput output) { defaultButtonNarrationText(output); }
         @Override public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
             if (book == null) return;
-            boolean chosen = selected != null && selected.id().equals(book.id()) && selected.level() == book.level();
-            int background = isHoveredOrFocused() ? 0xFF394F44 : chosen ? 0xFF30463C : 0xFF25312D;
+            boolean chosen = selected != null && selected.id().equals(book.id());
+            int background = entryLocked(book) ? 0xFF323232 : isHoveredOrFocused() ? palette.color(0.48f, 0x3A3A3A) : chosen ? palette.color(0.40f, 0x343434) : palette.color(0.26f, 0x252525);
             g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), background);
             if (chosen) g.fill(getX(), getY(), getX() + 2, getY() + getHeight(), ACCENT);
-            g.renderItem(book.icon(), getX() + 3, getY() + 2);
-            String title = font.plainSubstrByWidth(book.label(), getWidth() - 28);
-            if (!title.equals(book.label())) title = font.plainSubstrByWidth(book.label(), getWidth() - 35) + "…";
-            g.drawString(font, title, getX() + 23, getY() + 2, chosen ? ACCENT : INK, false);
-            String source = font.plainSubstrByWidth(book.modName(), (int) ((getWidth() - 27) / 0.65f));
+            if (entryLocked(book)) palette.renderGray(g, book.icon(), getX() + 3, getY() + 2);
+            else g.renderItem(book.icon(), getX() + 3, getY() + 2);
+            String title = font.plainSubstrByWidth(book.label(), getWidth() - (entryLocked(book) ? 40 : 28));
+            if (!title.equals(book.label())) title = font.plainSubstrByWidth(book.label(), getWidth() - (entryLocked(book) ? 47 : 35)) + "…";
+            g.drawString(font, title, getX() + 23, getY() + 2, entryLocked(book) ? 0xFFB1B1B1 : chosen ? ACCENT : INK, false);
+            String detail = book.level() == 0 ? tr("trade_unknown_short").getString() : Component.translatable("merchant.level." + book.level()).getString() + " | " + book.modName();
+            String source = font.plainSubstrByWidth(detail, (int) ((getWidth() - (entryLocked(book) ? 39 : 27)) / 0.65f));
             smallText(g, source, getX() + 23, getY() + 12, MUTED, 0.65f);
+            if (entryLocked(book)) {
+                int lx = getX() + getWidth() - 11, ly = getY() + 5;
+                g.fill(lx + 2, ly, lx + 6, ly + 1, 0xFFB0B0B0);
+                g.fill(lx + 1, ly + 1, lx + 2, ly + 5, 0xFFB0B0B0);
+                g.fill(lx + 6, ly + 1, lx + 7, ly + 5, 0xFFB0B0B0);
+                g.fill(lx, ly + 4, lx + 8, ly + 10, 0xFFB0B0B0);
+                g.fill(lx + 3, ly + 6, lx + 5, ly + 9, 0xFF424242);
+            }
         }
     }
 }
