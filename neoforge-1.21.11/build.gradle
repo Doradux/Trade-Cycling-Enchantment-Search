@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+base { archivesName = 'trade-cycling-enchantment-search-neoforge-1.21.11' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge { version = '21.11.48' }
+repositories {
+    mavenCentral()
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies {
+    compileOnly 'maven.modrinth:qpPoAL6m:CUtsUZXZ'
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java' }
+    from('../fabric-1.21.11/src/main/java') { include '**/SearchMerchantScreen.java', '**/BookCatalog.java' }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') { include 'assets/**', 'logo.png' }
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.named('check') { dependsOn 'regressionTest' }
+tasks.named('test') { enabled = false }
