@@ -41,4 +41,5 @@ tasks.register('regressionTest', JavaExec) {
     mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
 }
 tasks.named('check') { dependsOn 'regressionTest' }
-tasks.named('test') { classpath = files(sourceSets.test.output, sourceSets.main.output) }
+// Tests use the dependency-free JavaExec runner, not JUnit.
+tasks.named('test') { enabled = false }
