@@ -43,6 +43,16 @@ The Forge 1.20.1 JAR will be generated in `build/libs/`.
 
 For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat -p fabric-1.20.1 build`). Its remapped JAR is generated in `fabric-1.20.1/build/libs/`. Use Trade Cycling 1.20.1-1.0.18 or newer for the same loader. Quilt is a potential compatibility target, not runtime-tested.
 
+## Profession-aware catalogue (migration branch)
+
+The new catalogue is being ported from the manually tested Fabric 1.20.1 prototype. It lists local profession-specific trades, identifies the earliest known unlock tier, locks higher or unknown tiers and villagers with experience, and keeps exact enchantment search for librarians. The palette is sampled at runtime from the profession's job-site textures; missing data falls back to a neutral palette. Server-only or dynamic mod trades may not be fully discoverable on the client.
+
+- Fabric 1.20.1: user-confirmed runtime test.
+- Fabric 1.20.2 and 1.20.4: independent local clean builds, 488 layout/cycle checks and 180 trade-rule checks each, metadata/class/refmap verification and SHA256. Runtime not tested.
+- All other upstream targets: migration pending. Quilt support must be verified separately even when the dependency lists both Fabric and Quilt.
+
+These are development candidates, not replacements for the published releases below. See issue #3 for the complete migration matrix.
+
 ## Supported releases
 
 - Forge: 1.20.1, 1.21.1, 1.21.11
