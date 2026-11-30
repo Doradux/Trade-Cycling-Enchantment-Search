@@ -12,7 +12,7 @@ An addon for **Trade Cycling** that lets you search for an enchantment, select i
 * **Left-side search panel:** Matches the height of the villager trading interface, with pagination and mouse-wheel navigation.
 * **Automatic stopping:** Stops when the selected enchantment and level appear. You can also stop the search manually.
 * **Collapsible search panel:** Use the −/+ button at any GUI scale; collapsing stops automatic cycling and restores centered trading. Narrow screens start collapsed.
-* **Client settings:** In Mods → Trade Cycling: Enchantment Search → Config, disable the GUI entirely or choose to start collapsed. Settings are saved locally; no server changes needed.
+* **Client settings:** Disable the GUI or choose to start collapsed. On Forge, open Mods → Trade Cycling: Enchantment Search → Config. On Fabric, use the optional Mod Menu config screen, or set `enabled=false` / `startCollapsed=true` in `config/trade_search_cycler.properties` while the game is closed. Settings are local.
 * **English and Spanish translations.**
 
 ## How to Use
@@ -39,7 +39,11 @@ Requires Java 17:
 ./gradlew build
 ```
 
-The reobfuscated JAR will be generated in `build/libs/`.
+The Forge 1.20.1 JAR will be generated in `build/libs/`.
+
+For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat -p fabric-1.20.1 build`). Its remapped JAR is generated in `fabric-1.20.1/build/libs/`. Use Trade Cycling 1.20.1-1.0.18 or newer for the same loader. Quilt is a potential compatibility target, not runtime-tested.
+
+GitHub Actions builds each supported target and runs the regression checks without launching Minecraft.
 
 ***
 

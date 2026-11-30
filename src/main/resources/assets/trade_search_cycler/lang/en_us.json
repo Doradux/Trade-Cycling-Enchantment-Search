@@ -27,5 +27,6 @@
   "trade_search_cycler.expand": "Expand book search",
   "trade_search_cycler.config.title": "Enchantment Search settings",
   "trade_search_cycler.config.enabled": "Search GUI: %s",
-  "trade_search_cycler.config.collapsed": "Start collapsed: %s"
+  "trade_search_cycler.config.collapsed": "Start collapsed: %s",
+  "trade_search_cycler.config.save_failed": "Could not save settings. Please try again."
 }

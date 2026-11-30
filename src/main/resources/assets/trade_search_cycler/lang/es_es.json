@@ -27,5 +27,6 @@
   "trade_search_cycler.expand": "Expandir buscador",
   "trade_search_cycler.config.title": "Ajustes de búsqueda de encantamientos",
   "trade_search_cycler.config.enabled": "Interfaz de búsqueda: %s",
-  "trade_search_cycler.config.collapsed": "Iniciar contraído: %s"
+  "trade_search_cycler.config.collapsed": "Iniciar contraído: %s",
+  "trade_search_cycler.config.save_failed": "No se han podido guardar los ajustes. Inténtalo de nuevo."
 }
