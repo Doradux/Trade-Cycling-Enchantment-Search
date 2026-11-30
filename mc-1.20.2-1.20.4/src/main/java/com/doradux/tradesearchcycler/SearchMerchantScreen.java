@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Keeps vanilla trading, slots, tooltips and Trade Cycling's original button. */
-final class SearchMerchantScreen extends MerchantScreen {
+public final class SearchMerchantScreen extends MerchantScreen {
     private static final int ROWS = 4;
     private static final int INK = 0xFFEAE5DA;
     private static final int MUTED = 0xFFA3ABA7;
@@ -38,7 +38,7 @@ final class SearchMerchantScreen extends MerchantScreen {
     private String state = "idle";
     private long lastAttemptMillis;
 
-    SearchMerchantScreen(MerchantMenu menu, Inventory inventory, Component title) {
+    public SearchMerchantScreen(MerchantMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
     }
 
@@ -248,7 +248,7 @@ final class SearchMerchantScreen extends MerchantScreen {
         g.pose().popPose();
     }
 
-    boolean handleSearchKey(int key, int scan, int modifiers) {
+    public boolean handleSearchKey(int key, int scan, int modifiers) {
         if (search == null || !panelOpen || !search.isFocused()) return false;
         if (key == GLFW.GLFW_KEY_ESCAPE) {
             search.setFocused(false);

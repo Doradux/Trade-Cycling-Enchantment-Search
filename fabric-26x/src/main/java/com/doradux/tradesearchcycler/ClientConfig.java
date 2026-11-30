@@ -15,7 +15,7 @@ import java.util.Properties;
 import org.slf4j.LoggerFactory;
 
 /** Client-only preferences. Disabling leaves the original merchant screen untouched. */
-final class ClientConfig {
+public final class ClientConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir()
             .resolve("trade_search_cycler.properties");
     private static final Properties PROPERTIES = new Properties();
@@ -29,7 +29,7 @@ final class ClientConfig {
         }
     }
 
-    static boolean enabled() { return Boolean.parseBoolean(PROPERTIES.getProperty("enabled", "true")); }
+    public static boolean enabled() { return Boolean.parseBoolean(PROPERTIES.getProperty("enabled", "true")); }
     static boolean startCollapsed() { return Boolean.parseBoolean(PROPERTIES.getProperty("startCollapsed", "false")); }
 
     private static boolean save(boolean enabled, boolean collapsed) {

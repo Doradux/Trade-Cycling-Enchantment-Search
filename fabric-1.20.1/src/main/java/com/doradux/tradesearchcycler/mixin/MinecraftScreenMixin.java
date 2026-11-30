@@ -1,4 +1,6 @@
-package com.doradux.tradesearchcycler;
+package com.doradux.tradesearchcycler.mixin;
+
+import com.doradux.tradesearchcycler.*;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
