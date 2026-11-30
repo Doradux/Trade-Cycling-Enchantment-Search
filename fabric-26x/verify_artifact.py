@@ -14,7 +14,13 @@ with ZipFile(jar_path) as jar:
     assert mod["depends"]["trade_cycling"] == ">=" + expected_tc
     assert mod["depends"]["java"] == ">=25"
     for cls in ("SearchMerchantScreen", "BookCatalog", "CycleGate", "SearchLayout", "KeyboardSearchMixin", "MinecraftScreenMixin", "PlatformCycling", "ClientConfig", "ModMenuIntegration"):
-        assert f"com/doradux/tradesearchcycler/{cls}.class" in jar.namelist()
+        package = "com/doradux/tradesearchcycler/mixin" if cls.endswith("Mixin") else "com/doradux/tradesearchcycler"
+        assert f"{package}/{cls}.class" in jar.namelist()
+    mixins = json.loads(jar.read("trade_search_cycler.mixins.json"))
+    assert mixins["package"] == "com.doradux.tradesearchcycler.mixin"
+    assert set(mixins["client"]) == {"KeyboardSearchMixin", "MinecraftScreenMixin"}
+    for cls in mixins["client"]:
+        assert f"com/doradux/tradesearchcycler/{cls}.class" not in jar.namelist()
     screen = jar.read("com/doradux/tradesearchcycler/SearchMerchantScreen.class")
     assert b"net/minecraft/client/gui/screens/inventory/MerchantScreen" in screen, "Expected unobfuscated merchant-screen class"
     assert jar.read(mod["icon"]) == (project.parent / "src/main/resources/logo.png").read_bytes()

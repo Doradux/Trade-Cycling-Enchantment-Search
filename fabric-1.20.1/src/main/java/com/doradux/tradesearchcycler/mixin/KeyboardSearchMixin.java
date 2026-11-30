@@ -1,4 +1,6 @@
-package com.doradux.tradesearchcycler;
+package com.doradux.tradesearchcycler.mixin;
+
+import com.doradux.tradesearchcycler.*;
 
 import net.minecraft.client.KeyboardHandler;
 import net.minecraft.client.Minecraft;

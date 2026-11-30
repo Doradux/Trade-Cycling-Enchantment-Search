@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.doradux.tradesearchcycler",
+  "package": "com.doradux.tradesearchcycler.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
     "MinecraftScreenMixin",
