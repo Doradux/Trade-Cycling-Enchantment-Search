@@ -116,10 +116,8 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.5.1'
       - name: Compile and run regression checks
-        run: gradle -p forge-1.21.1 clean build --console=plain
+        run: bash gradlew -p forge-1.21.1 clean build --console=plain
       - name: Verify addon
         run: python3 forge-1.21.1/verify_artifact.py
       - uses: actions/upload-artifact@v4

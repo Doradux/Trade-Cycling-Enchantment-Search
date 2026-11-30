@@ -1,19 +1,21 @@
 plugins {
     id 'java'
-    id 'net.minecraftforge.gradle' version '7.0.17'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 group = 'com.doradux.tradesearchcycler'
 version = '1.2.0'
 base { archivesName = 'trade-cycling-enchantment-search-forge-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-minecraft { mappings channel: 'official', version: '1.21.1' }
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+    reobf = false
+}
 repositories {
-    maven fg.forgeMaven
     mavenCentral()
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
 }
 dependencies {
-    implementation minecraft.dependency('net.minecraftforge:forge:1.21.1-52.0.1')
+    minecraft 'net.minecraftforge:forge:1.21.1-52.0.1'
     compileOnly 'maven.modrinth:qpPoAL6m:rxBHwTyZ'
     implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
 }
