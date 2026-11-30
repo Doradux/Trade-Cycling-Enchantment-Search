@@ -1,58 +1,51 @@
 package com.doradux.tradesearchcycler;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.item.trading.MerchantOffers;
 import java.text.Normalizer;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
+import java.util.function.Predicate;
 
 final class BookCatalog {
-    record Book(Identifier id, Holder<Enchantment> enchantment, int level, String label,
-                String modName, String searchText, ItemStack icon) { }
+    record Book(Identifier id, Holder<Enchantment> enchantment, Predicate<Holder<Enchantment>> allowed,
+                int level, String label, String modName, String searchText, ItemStack icon) {}
 
-    static List<Book> build() {
-        var level = Minecraft.getInstance().level;
-        if (level == null) return List.of();
-        var registry = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+    static List<Book> buildFor(RegistryAccess access, Predicate<Holder<Enchantment>> allowed, int min, int max) {
         List<Book> books = new ArrayList<>();
-        registry.listElements().forEach(holder -> {
-            if (!holder.is(EnchantmentTags.TRADEABLE)) return;
+        access.lookupOrThrow(Registries.ENCHANTMENT).listElements().forEach(holder -> {
+            if (!allowed.test(holder)) return;
             Identifier id = holder.key().identifier();
             String modName = PlatformModNames.displayName(id.getNamespace());
-            for (int enchantmentLevel = holder.value().getMinLevel(); enchantmentLevel <= holder.value().getMaxLevel(); enchantmentLevel++) {
+            for (int level = Math.max(min, holder.value().getMinLevel()); level <= Math.min(max, holder.value().getMaxLevel()); level++) {
                 ItemStack icon = new ItemStack(Items.ENCHANTED_BOOK);
                 var stored = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
-                stored.set(holder, enchantmentLevel);
+                stored.set(holder, level);
                 icon.set(DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
-                String label = Enchantment.getFullname(holder, enchantmentLevel).getString();
-                books.add(new Book(id, holder, enchantmentLevel, label, modName,
+                String label = Enchantment.getFullname(holder, level).getString();
+                books.add(new Book(id, holder, allowed, level, label, modName,
                         normalize(label + " " + id + " " + modName), icon));
             }
         });
-        books.sort(Comparator.comparing(Book::label, String.CASE_INSENSITIVE_ORDER)
-                .thenComparing(book -> book.id().toString()).thenComparingInt(Book::level));
+        books.sort(Comparator.comparing(Book::label, String.CASE_INSENSITIVE_ORDER).thenComparingInt(Book::level));
         return List.copyOf(books);
     }
 
-    static boolean tradeable(Book book) { return book.enchantment().is(EnchantmentTags.TRADEABLE); }
+    static boolean tradeable(Book book) { return book.allowed().test(book.enchantment()); }
 
     static boolean contains(MerchantOffers offers, Book book) {
         for (var offer : offers) {
             ItemStack item = offer.getResult();
             if (offer.isOutOfStock() || item.isEmpty()) continue;
-            var enchantments = item.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
-            if (enchantments.getLevel(book.enchantment()) == book.level()) return true;
+            var stored = item.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
+            if (stored.getLevel(book.enchantment()) == book.level()) return true;
         }
         return false;
     }

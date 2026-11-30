@@ -13,12 +13,12 @@ with ZipFile(jar_path) as jar:
     expected_tc = "1.0.23+26.1.2" if mc.startswith("26.1") else f"1.0.23+{mc}"
     assert mod["depends"]["trade_cycling"] == ">=" + expected_tc
     assert mod["depends"]["java"] == ">=25"
-    for cls in ("SearchMerchantScreen", "BookCatalog", "CycleGate", "SearchLayout", "KeyboardSearchMixin", "MinecraftScreenMixin", "PlatformCycling", "ClientConfig", "ModMenuIntegration"):
+    for cls in ("SearchMerchantScreen", "BookCatalog", "CycleGate", "SearchLayout", "KeyboardSearchMixin", "MinecraftScreenMixin", "PlatformCycling", "TradeDataReader", "TradeCatalog", "ClientConfig", "ModMenuIntegration"):
         package = "com/doradux/tradesearchcycler/mixin" if cls.endswith("Mixin") else "com/doradux/tradesearchcycler"
         assert f"{package}/{cls}.class" in jar.namelist()
     mixins = json.loads(jar.read("trade_search_cycler.mixins.json"))
     assert mixins["package"] == "com.doradux.tradesearchcycler.mixin"
-    assert set(mixins["client"]) == {"KeyboardSearchMixin", "MinecraftScreenMixin"}
+    assert set(mixins["client"]) == {"KeyboardSearchMixin", "MinecraftScreenMixin", "MerchantInteractionMixin"}
     for cls in mixins["client"]:
         assert f"com/doradux/tradesearchcycler/{cls}.class" not in jar.namelist()
     screen = jar.read("com/doradux/tradesearchcycler/SearchMerchantScreen.class")
