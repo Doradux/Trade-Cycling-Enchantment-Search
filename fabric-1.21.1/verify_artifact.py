@@ -1,14 +1,15 @@
 """Verify the remapped release JAR without launching Minecraft."""
 from pathlib import Path
 from zipfile import ZipFile
-import hashlib, json, struct
+import hashlib, json, struct, sys
+mc = sys.argv[1] if len(sys.argv) > 1 else '1.21.1'
 
 project = Path(__file__).resolve().parent
-jar_path = project / "build/libs/trade-cycling-enchantment-search-fabric-1.21.1-1.2.0.jar"
+jar_path = project / f"build/libs/trade-cycling-enchantment-search-fabric-{mc}-1.2.0.jar"
 with ZipFile(jar_path) as jar:
     mod = json.loads(jar.read("fabric.mod.json"))
     assert mod["id"] == "trade_search_cycler" and mod["version"] == "1.2.0"
-    assert mod["environment"] == "client" and mod["depends"]["minecraft"] == "1.21.1"
+    assert mod["environment"] == "client" and mod["depends"]["minecraft"] == mc
     assert "trade_cycling" in mod["depends"]
     assert jar.read(mod["icon"]) == (project.parent / "src/main/resources/logo.png").read_bytes()
     assert json.loads(jar.read("assets/trade_search_cycler/lang/en_us.json")).keys() == json.loads(jar.read("assets/trade_search_cycler/lang/es_es.json")).keys()
