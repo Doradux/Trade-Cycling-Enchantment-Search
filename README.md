@@ -48,10 +48,10 @@ For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat
 The new catalogue is being ported from the manually tested Fabric 1.20.1 prototype. It lists local profession-specific trades, identifies the earliest known unlock tier, locks higher or unknown tiers and villagers with experience, and keeps exact enchantment search for librarians. The palette is sampled at runtime from the profession's job-site textures; missing data falls back to a neutral palette. Server-only or dynamic mod trades may not be fully discoverable on the client.
 
 - Fabric 1.20.1: user-confirmed runtime test.
-- Fabric 1.20.2 and 1.20.4: independent local clean builds, 488 layout/cycle checks and 180 trade-rule checks each, metadata/class/refmap verification and SHA256. Runtime not tested.
-- All other upstream targets: migration pending. Quilt support must be verified separately even when the dependency lists both Fabric and Quilt.
+- Fabric: all 28 upstream targets (1.18.1 through 26.3, where upstream exists) have independent candidate JARs, verified against the official dependency, class version, mappings, metadata, translations, and SHA256. Only 1.20.1 has been manually runtime-tested.
+- Forge, NeoForge and Quilt: migration pending. Quilt support must be verified separately even when the dependency lists both Fabric and Quilt.
 
-These are development candidates, not replacements for the published releases below. See issue #3 for the complete migration matrix.
+Download the Fabric profession-catalogue candidates from [the separate Fabric prerelease](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases/tag/v1.2.0-profession-fabric). The JAR metadata remains 1.2.0; do not install it alongside an older JAR of this addon. See issue #3 for the complete migration matrix.
 
 ## Supported releases
 

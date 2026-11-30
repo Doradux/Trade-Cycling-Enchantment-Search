@@ -1,0 +1,254 @@
+{
+  "1.18.1": {
+    "file": "trade-cycling-enchantment-search-fabric-1.18.1-1.2.0.jar",
+    "sha256": "553ad8f5e9377292d07c2a0f8f9bf55041f85583d0408c02b84dd0de2780720f",
+    "dependency": "1.18.1-1.0.2",
+    "upstream_ids": [
+      "CurseForge:3635336"
+    ],
+    "java_class_major": 61
+  },
+  "1.18.2": {
+    "file": "trade-cycling-enchantment-search-fabric-1.18.2-1.2.0.jar",
+    "sha256": "db120d7862dc94a31961fcf84f839079496184949334579dac8f675708057d09",
+    "dependency": "1.18.2-1.0.2",
+    "upstream_ids": [
+      "CurseForge:3669602"
+    ],
+    "java_class_major": 61
+  },
+  "1.19": {
+    "file": "trade-cycling-enchantment-search-fabric-1.19-1.2.0.jar",
+    "sha256": "e0b367f1057c7d0d6a1af3091d3b66f5c99265ff70b377890b74b517575c2f08",
+    "dependency": "1.19-1.0.5",
+    "upstream_ids": [
+      "sZxERsgm"
+    ],
+    "java_class_major": 61
+  },
+  "1.19.1": {
+    "file": "trade-cycling-enchantment-search-fabric-1.19.1-1.2.0.jar",
+    "sha256": "14e291383a48a73c97fad21cdb430ca41e1e64a4e6f9712a476f8651a4253336",
+    "dependency": "1.19.1-1.0.5",
+    "upstream_ids": [
+      "Aj39Eyxz"
+    ],
+    "java_class_major": 61
+  },
+  "1.19.2": {
+    "file": "trade-cycling-enchantment-search-fabric-1.19.2-1.2.0.jar",
+    "sha256": "0853ef692439df3704fcdedc4cfae0f31fc1c5283e30cc04e06ef66e5170f7c4",
+    "dependency": "1.19.2-1.0.15",
+    "upstream_ids": [
+      "Hcju6Vth"
+    ],
+    "java_class_major": 61
+  },
+  "1.19.3": {
+    "file": "trade-cycling-enchantment-search-fabric-1.19.3-1.2.0.jar",
+    "sha256": "7c67293c10d636d3642e84144f65ed7e38efacc9ff4eb51fdee641a62d8019c5",
+    "dependency": "1.19.3-1.0.5",
+    "upstream_ids": [
+      "1Vt7kBpC"
+    ],
+    "java_class_major": 61
+  },
+  "1.19.4": {
+    "file": "trade-cycling-enchantment-search-fabric-1.19.4-1.2.0.jar",
+    "sha256": "37fadd52c93d7f6dabf08d29b3dc402ce25b691f8f92e67a6802cf0e3aa439ea",
+    "dependency": "1.19.4-1.0.5",
+    "upstream_ids": [
+      "p9LMGCuc"
+    ],
+    "java_class_major": 61
+  },
+  "1.20.1": {
+    "file": "trade-cycling-enchantment-search-fabric-1.20.1-1.2.0.jar",
+    "sha256": "08874981b177dd332e3ee49e91cf41dae7dd59775d94c8a3a7865dc5ce1a70a0",
+    "dependency": "1.20.1-1.0.18",
+    "upstream_ids": [
+      "oKfFaQGY"
+    ],
+    "java_class_major": 61
+  },
+  "1.20.2": {
+    "file": "trade-cycling-enchantment-search-fabric-1.20.2-1.2.0.jar",
+    "sha256": "f085edfb6feae3313102cd6d3da9f85049f9c7d1b8ad0764ed54a90bcddf13ee",
+    "dependency": "1.20.2-1.0.8",
+    "upstream_ids": [
+      "KQjLNqMe"
+    ],
+    "java_class_major": 61
+  },
+  "1.20.4": {
+    "file": "trade-cycling-enchantment-search-fabric-1.20.4-1.2.0.jar",
+    "sha256": "73227629619fd3f4c3519c35a74723859f8864f8c96b981fd43ecbc8b5a74afb",
+    "dependency": "1.20.4-1.0.11",
+    "upstream_ids": [
+      "LIpX6qiq"
+    ],
+    "java_class_major": 61
+  },
+  "1.20.5": {
+    "file": "trade-cycling-enchantment-search-fabric-1.20.5-1.2.0.jar",
+    "sha256": "44318debf063116c419337e2d0a6c175735a169ea7d0b3f74b654ab1da96a0e0",
+    "dependency": "1.20.5-1.0.11",
+    "upstream_ids": [
+      "TEg4Zwjn"
+    ],
+    "java_class_major": 65
+  },
+  "1.20.6": {
+    "file": "trade-cycling-enchantment-search-fabric-1.20.6-1.2.0.jar",
+    "sha256": "e1c531bc0c2f0c12fa2bb8b8abd9f81d19596766781503724f39958eb7ae002a",
+    "dependency": "1.20.6-1.0.11",
+    "upstream_ids": [
+      "pCRH0GhH"
+    ],
+    "java_class_major": 65
+  },
+  "1.21": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21-1.2.0.jar",
+    "sha256": "f68dbe1f4df199717d133468bf245510e811c1b0dc160406f34aea823cf9a767",
+    "dependency": "1.21.1-1.0.23",
+    "upstream_ids": [
+      "MLsKtoqa"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.1": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.1-1.2.0.jar",
+    "sha256": "ad15a8509a03b2e67e0e40c72eb8494230fb7fdb8b0c2cbe5d43e2ab22e10867",
+    "dependency": "1.21.1-1.0.23",
+    "upstream_ids": [
+      "MLsKtoqa"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.10": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.10-1.2.0.jar",
+    "sha256": "026b19bc4381795d3a74bf7e76928e778d69239bafef534aa22e7f790255494b",
+    "dependency": "1.21.10-1.0.20",
+    "upstream_ids": [
+      "U95L1wcI"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.11": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.11-1.2.0.jar",
+    "sha256": "5d16cd7fc1ec0202c75de9a8e1ff3c1180d6a63485abd7cb23713226af581988",
+    "dependency": "1.21.11-1.0.23",
+    "upstream_ids": [
+      "PTZrdjTZ"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.3": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.3-1.2.0.jar",
+    "sha256": "88725fe5ee865bf083b24b520373a8490c0d0ee2edf3c8171fba7e04bba66d29",
+    "dependency": "1.21.3-1.0.15",
+    "upstream_ids": [
+      "aYrM4NZY"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.4": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.4-1.2.0.jar",
+    "sha256": "c78de661222ae7cfb83a7f642b37366706d8e5fb4375dece95dfa5c129ecda99",
+    "dependency": "1.21.4-1.0.20",
+    "upstream_ids": [
+      "Qi9Krhbc"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.5": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.5-1.2.0.jar",
+    "sha256": "07461b691e76c2d21c65e1a7552c14b0ae1fe2c807f4944a5f34e32d1dde3163",
+    "dependency": "1.21.5-1.0.20",
+    "upstream_ids": [
+      "tZFQXmUX"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.6": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.6-1.2.0.jar",
+    "sha256": "8899aac7f2ef859dce75ac7c6d19d2feff097af1f4ee82fa899b3dbcb6361ffe",
+    "dependency": "1.21.6-1.0.19",
+    "upstream_ids": [
+      "vRzvpr9S"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.7": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.7-1.2.0.jar",
+    "sha256": "0ad243d7c2eed589a1da6c57c73192529e5ec454912871e564333c44deb61b2e",
+    "dependency": "1.21.7-1.0.19",
+    "upstream_ids": [
+      "dRyLEQiG"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.8": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.8-1.2.0.jar",
+    "sha256": "c1c7a21708d29790ae2d112d817adfa46fbff12f23a35461914c4e6c8a962a49",
+    "dependency": "1.21.8-1.0.20",
+    "upstream_ids": [
+      "OEQWLuja"
+    ],
+    "java_class_major": 65
+  },
+  "1.21.9": {
+    "file": "trade-cycling-enchantment-search-fabric-1.21.9-1.2.0.jar",
+    "sha256": "b8dc6dd1bfc27504c730bad5177b8bf230e715c8804c11ecf95eb083030100af",
+    "dependency": "1.21.9-1.0.19",
+    "upstream_ids": [
+      "8gUJobPK"
+    ],
+    "java_class_major": 65
+  },
+  "26.1": {
+    "file": "trade-cycling-enchantment-search-fabric-26.1-1.2.0.jar",
+    "sha256": "4b6e9ea99b4ba8679c42beea4097196f84bc0578bedfcc66f162d3453bd55c0f",
+    "dependency": "1.0.23+26.1.2",
+    "upstream_ids": [
+      "xWYUI8bE"
+    ],
+    "java_class_major": 69
+  },
+  "26.1.1": {
+    "file": "trade-cycling-enchantment-search-fabric-26.1.1-1.2.0.jar",
+    "sha256": "c59e88fac3a499b30d0ada71f005a56fa193997008d738ab1478934e6b91c626",
+    "dependency": "1.0.23+26.1.2",
+    "upstream_ids": [
+      "xWYUI8bE"
+    ],
+    "java_class_major": 69
+  },
+  "26.1.2": {
+    "file": "trade-cycling-enchantment-search-fabric-26.1.2-1.2.0.jar",
+    "sha256": "8147eb913923d1092c317b70f52ff201b525cfdbb7c77ca21f56f5a1b66a753e",
+    "dependency": "1.0.23+26.1.2",
+    "upstream_ids": [
+      "xWYUI8bE"
+    ],
+    "java_class_major": 69
+  },
+  "26.2": {
+    "file": "trade-cycling-enchantment-search-fabric-26.2-1.2.0.jar",
+    "sha256": "dc86a57674dd5be6e4c15ac04b28c7ca4a8e96950970c0719296f7ec53edad54",
+    "dependency": "1.0.23+26.2",
+    "upstream_ids": [
+      "TtF324s9"
+    ],
+    "java_class_major": 69
+  },
+  "26.3": {
+    "file": "trade-cycling-enchantment-search-fabric-26.3-1.2.0.jar",
+    "sha256": "8cfdc9d303f977675276af62a2bb72e08d28d4676515b6debe55757966989996",
+    "dependency": "1.0.23+26.3",
+    "upstream_ids": [
+      "FKbMeHEw"
+    ],
+    "java_class_major": 69
+  }
+}
