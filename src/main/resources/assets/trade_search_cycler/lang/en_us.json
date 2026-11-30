@@ -22,5 +22,10 @@
   "trade_search_cycler.help.cancelled": "No more attempts will be sent. A request already sent may still complete.",
   "trade_search_cycler.help.blocked": "Empty the trade input slots. The villager must support Trade Cycling and must not have traded before.",
   "trade_search_cycler.help.timeout": "The server did not reply within 10 seconds. Select the book to retry.",
-  "trade_search_cycler.help.unavailable": "This enchantment can no longer be traded with villagers."
+  "trade_search_cycler.help.unavailable": "This enchantment can no longer be traded with villagers.",
+  "trade_search_cycler.collapse": "Collapse book search (stops automatic cycling)",
+  "trade_search_cycler.expand": "Expand book search",
+  "trade_search_cycler.config.title": "Enchantment Search settings",
+  "trade_search_cycler.config.enabled": "Search GUI: %s",
+  "trade_search_cycler.config.collapsed": "Start collapsed: %s"
 }

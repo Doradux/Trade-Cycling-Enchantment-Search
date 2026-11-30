@@ -11,7 +11,8 @@ An addon for **Trade Cycling** that lets you search for an enchantment, select i
 * **Real item previews:** Displays enchanted book items with their enchantment data, allowing compatible resource packs and book texture mods to customize their appearance.
 * **Left-side search panel:** Matches the height of the villager trading interface, with pagination and mouse-wheel navigation.
 * **Automatic stopping:** Stops when the selected enchantment and level appear. You can also stop the search manually.
-* **Responsive layout:** Offers a toggleable search panel when there is insufficient space for the side-by-side layout.
+* **Collapsible search panel:** Use the −/+ button at any GUI scale; collapsing stops automatic cycling and restores centered trading. Narrow screens start collapsed.
+* **Client settings:** In Mods → Trade Cycling: Enchantment Search → Config, disable the GUI entirely or choose to start collapsed. Settings are saved locally; no server changes needed.
 * **English and Spanish translations.**
 
 ## How to Use

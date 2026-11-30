@@ -35,7 +35,7 @@ final class SearchMerchantScreen extends MerchantScreen {
     private Button previous, next, stop, toggle;
     private SearchLayout layout;
     private int offset, actualWidth, badgeY, badgeHeight;
-    private boolean panelOpen = true, running, found, panelPress;
+    private boolean panelOpen, panelInitialized, running, found, panelPress;
     private String state = "idle";
     private long lastAttemptMillis;
 
@@ -53,8 +53,12 @@ final class SearchMerchantScreen extends MerchantScreen {
         super.init();
         actualWidth = width;
         layout = SearchLayout.of(width, imageWidth);
-        int shift = layout.merchantX() - leftPos;
-        leftPos = layout.merchantX();
+        if (!panelInitialized) {
+            panelOpen = !layout.compact() && !ClientConfig.startCollapsed();
+            panelInitialized = true;
+        }
+        int shift = layout.merchantX(panelOpen, width, imageWidth) - leftPos;
+        leftPos += shift;
         // Vanilla offer hitboxes must move together with the inventory slots/background.
         for (var child : children()) {
             if (child instanceof AbstractWidget widget) widget.setX(widget.getX() + shift);
@@ -62,7 +66,6 @@ final class SearchMerchantScreen extends MerchantScreen {
         panelWidgets.clear();
         rows.clear();
         catalog = BookCatalog.build();
-        panelOpen = !layout.compact();
         int x = layout.panelX(), w = layout.panelWidth();
         search = new EditBox(font, x + 8, topPos + 25, w - 16, 18, tr("search"));
         search.setHint(tr("search"));
@@ -90,14 +93,41 @@ final class SearchMerchantScreen extends MerchantScreen {
         stop = Button.builder(tr("stop"), button -> stopSearch("cancelled"))
                 .bounds(x + w - 52, badgeY + 6, 46, 16).build();
         addPanelWidget(stop);
-        toggle = addRenderableWidget(Button.builder(tr("books"), button -> {
-            panelOpen = !panelOpen;
-            updateRows();
-        }).bounds(4, 4, 92, 18).build());
-        toggle.visible = layout.compact();
-        toggle.setTooltip(Tooltip.create(tr("compact")));
+        toggle = addWidget(Button.builder(Component.empty(), button -> togglePanel())
+                .bounds(4, 4, 18, 18).build());
+        positionToggle();
         search.setValue(query);
         filter(query);
+    }
+
+    private void positionToggle() {
+        if (panelOpen) {
+            toggle.setX(layout.panelX() + layout.panelWidth() - 22);
+            toggle.setY(topPos + 4);
+        } else {
+            toggle.setX(leftPos >= 24 ? leftPos - 22 : 4);
+            toggle.setY(leftPos >= 24 ? topPos : 4);
+        }
+        toggle.setMessage(Component.literal(panelOpen ? "−" : "+"));
+        toggle.setTooltip(Tooltip.create(tr(panelOpen ? "collapse" : "expand")));
+    }
+
+    private void togglePanel() {
+        // No invisible automatic trade cycling or keyboard focus while collapsed.
+        search.setFocused(false);
+        setFocused(null);
+        panelOpen = !panelOpen;
+        if (!panelOpen && running) stopSearch("cancelled");
+        int nextX = layout.merchantX(panelOpen, actualWidth, imageWidth);
+        int shift = nextX - leftPos;
+        leftPos = nextX;
+        for (var child : children()) {
+            if (child instanceof AbstractWidget widget && widget != toggle && !panelWidgets.contains(widget)) {
+                widget.setX(widget.getX() + shift);
+            }
+        }
+        positionToggle();
+        updateRows();
     }
 
     private <T extends AbstractWidget> T addPanelWidget(T widget) {
@@ -139,15 +169,22 @@ final class SearchMerchantScreen extends MerchantScreen {
         // 1.20.1 MerchantScreen recalculates its centre in render/renderBg instead of using leftPos.
         // Give only vanilla rendering the corresponding virtual width; restore before Forge/JEI events.
         width = imageWidth + 2 * leftPos;
-        boolean overPanel = inPanel(mouseX, mouseY);
+        boolean overPanel = inPanel(mouseX, mouseY) || toggle.isMouseOver(mouseX, mouseY);
         try { super.render(graphics, overPanel ? -1000 : mouseX, overPanel ? -1000 : mouseY, partialTick); }
         finally { width = actualWidth; }
-        if (!panelOpen) return;
+        if (!panelOpen) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 400);
+            toggle.render(graphics, mouseX, mouseY, partialTick);
+            graphics.pose().popPose();
+            return;
+        }
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 400);
         int x = layout.panelX(), w = layout.panelWidth();
         frame(graphics, x, topPos, w, imageHeight);
-        graphics.drawString(font, tr("books"), x + 8, topPos + 9, INK, false);
+        graphics.drawString(font, font.plainSubstrByWidth(tr("books").getString(), w - 32),
+                x + 8, topPos + 9, INK, false);
         graphics.drawString(font, tr("available", filtered.size()), x + 8, topPos + 47, MUTED, false);
         String page = filtered.isEmpty() ? "0 / 0"
                 : (offset + 1) + "–" + Math.min(offset + ROWS, filtered.size()) + " / " + filtered.size();
@@ -157,6 +194,7 @@ final class SearchMerchantScreen extends MerchantScreen {
         }
         renderBadge(graphics);
         for (AbstractWidget widget : panelWidgets) widget.render(graphics, mouseX, mouseY, partialTick);
+        toggle.render(graphics, mouseX, mouseY, partialTick);
         for (BookButton row : rows) {
             if (row.visible && row.isHoveredOrFocused() && row.book != null) {
                 // Use actual stack tooltips, including mod-provided enchantment descriptions.
@@ -258,6 +296,11 @@ final class SearchMerchantScreen extends MerchantScreen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
+        if (toggle.isMouseOver(x, y)) {
+            panelPress = true;
+            toggle.mouseClicked(x, y, button);
+            return true;
+        }
         panelPress = inPanel(x, y);
         if (panelPress) {
             for (AbstractWidget widget : panelWidgets) {
@@ -280,6 +323,7 @@ final class SearchMerchantScreen extends MerchantScreen {
     public boolean mouseReleased(double x, double y, int button) {
         if (panelPress) {
             panelPress = false;
+            toggle.mouseReleased(x, y, button);
             for (AbstractWidget widget : panelWidgets) widget.mouseReleased(x, y, button);
             return true;
         }

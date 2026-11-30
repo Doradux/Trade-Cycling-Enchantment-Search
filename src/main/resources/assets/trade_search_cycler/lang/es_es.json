@@ -22,5 +22,10 @@
   "trade_search_cycler.help.cancelled": "No se enviarán más intentos. Una petición ya enviada puede terminar.",
   "trade_search_cycler.help.blocked": "Vacía las casillas de intercambio. El aldeano debe admitir Trade Cycling y no haber comerciado antes.",
   "trade_search_cycler.help.timeout": "El servidor no ha respondido en 10 segundos. Selecciona el libro para intentarlo otra vez.",
-  "trade_search_cycler.help.unavailable": "Este encantamiento ya no permite intercambios con aldeanos."
+  "trade_search_cycler.help.unavailable": "Este encantamiento ya no permite intercambios con aldeanos.",
+  "trade_search_cycler.collapse": "Contraer buscador (detiene la búsqueda automática)",
+  "trade_search_cycler.expand": "Expandir buscador",
+  "trade_search_cycler.config.title": "Ajustes de búsqueda de encantamientos",
+  "trade_search_cycler.config.enabled": "Interfaz de búsqueda: %s",
+  "trade_search_cycler.config.collapsed": "Iniciar contraído: %s"
 }
