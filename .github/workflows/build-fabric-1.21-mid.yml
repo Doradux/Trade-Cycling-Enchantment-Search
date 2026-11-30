@@ -1,0 +1,38 @@
+name: Build Fabric intermediate 1.21 ports
+on:
+  push:
+    branches: [main, 'release/prepare-fabric-1.21-mid']
+    paths: ['fabric-1.21-mid/**', 'src/**', '.github/workflows/build-fabric-1.21-mid.yml']
+  pull_request:
+    paths: ['fabric-1.21-mid/**', 'src/**', '.github/workflows/build-fabric-1.21-mid.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fabric-1-21-mid:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"mc":"1.21.3","tc":"1.21.3-1.0.15"},{"mc":"1.21.4","tc":"1.21.4-1.0.20"},{"mc":"1.21.5","tc":"1.21.5-1.0.20"},{"mc":"1.21.6","tc":"1.21.6-1.0.19"},{"mc":"1.21.7","tc":"1.21.7-1.0.19"},{"mc":"1.21.8","tc":"1.21.8-1.0.20"},{"mc":"1.21.9","tc":"1.21.9-1.0.19"},{"mc":"1.21.10","tc":"1.21.10-1.0.20"}]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+      - name: Confirm exact upstream
+        id: upstream
+        run: echo "id=$(python3 fabric-1.21-mid/resolve_upstream.py ${{ matrix.mc }})" >> "$GITHUB_OUTPUT"
+      - name: Clean build and regressions
+        run: gradle -p fabric-1.21-mid -Pmc=${{ matrix.mc }} -PupstreamId=${{ steps.upstream.outputs.id }} clean build --console=plain
+      - name: Verify remapped addon
+        run: python3 fabric-1.21-mid/verify_artifact.py ${{ matrix.mc }} ${{ matrix.tc }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-${{ matrix.mc }}
+          path: fabric-1.21-mid/build/libs/trade-cycling-enchantment-search-fabric-${{ matrix.mc }}-1.2.0.jar
+          if-no-files-found: error

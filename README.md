@@ -46,7 +46,7 @@ For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat
 ## Supported releases
 
 - Forge: 1.20.1, 1.21.1, 1.21.11
-- Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
+- Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 - NeoForge: 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 
 All listed targets have passed a clean build and package checks. No Minecraft runtime testing was performed. Use the exact JAR for your Minecraft version and loader from [GitHub Releases](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases). Other targets are tracked in [issue #3](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/issues/3).
@@ -62,6 +62,10 @@ bash gradlew -p fabric-components -Pmc=1.20.6 clean build
 gradle -p fabric-1.21.1 -Pmc=1.21 clean build
 gradle -p fabric-1.21.1 -Pmc=1.21.1 clean build
 gradle -p fabric-1.21.11 clean build
+# Java 21, Gradle 9.5.1; resolve the pinned upstream ID first:
+for mc in 1.21.3 1.21.4 1.21.5 1.21.6 1.21.7 1.21.8 1.21.9 1.21.10; do
+  gradle -p fabric-1.21-mid -Pmc="$mc" -PupstreamId="$(python3 fabric-1.21-mid/resolve_upstream.py "$mc")" clean build
+done
 bash gradlew -p neoforge-1.21.1 clean build
 bash gradlew -p forge-1.21.1 clean build
 # Java 21, Gradle 9.2.1:

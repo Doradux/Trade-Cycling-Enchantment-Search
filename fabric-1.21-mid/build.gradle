@@ -1,0 +1,62 @@
+plugins {
+    id 'fabric-loom' version '1.17.21'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def mc = providers.gradleProperty('mc').getOrElse('1.21.10')
+def targets = [
+    '1.21.3': [tc: '1.21.3-1.0.15', upstream: 'aYrM4NZY', menu: '12.0.0'],
+    '1.21.4': [tc: '1.21.4-1.0.20', upstream: 'Qi9Krhbc', menu: '13.0.3'],
+    '1.21.5': [tc: '1.21.5-1.0.20', upstream: 'tZFQXmUX', menu: '14.0.0'],
+    '1.21.6': [tc: '1.21.6-1.0.19', upstream: 'vRzvpr9S', menu: '15.0.0-beta.2'],
+    '1.21.7': [tc: '1.21.7-1.0.19', upstream: 'dRyLEQiG', menu: '15.0.0'],
+    '1.21.8': [tc: '1.21.8-1.0.20', upstream: 'OEQWLuja', menu: '15.0.0'],
+    '1.21.9': [tc: '1.21.9-1.0.19', upstream: '8gUJobPK', menu: '16.0.1'],
+    '1.21.10': [tc: '1.21.10-1.0.20', upstream: 'U95L1wcI', menu: '16.0.1']
+]
+def target = targets[mc]
+if (target == null) throw new GradleException('Unsupported Minecraft version: ' + mc)
+def upstreamId = providers.gradleProperty('upstreamId').getOrElse(target.upstream)
+if (!(upstreamId ==~ /[A-Za-z0-9]{8}/)) throw new GradleException('Resolve and verify upstream version via resolve_upstream.py first')
+if (target.upstream && target.upstream != upstreamId) throw new GradleException('Unexpected upstream version ID')
+base { archivesName = 'trade-cycling-enchantment-search-fabric-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modCompileOnly "maven.modrinth:qpPoAL6m:${upstreamId}"
+    modCompileOnly "com.terraformersmc:modmenu:${target.menu}"
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') {
+        include '**/CycleGate.java', '**/SearchLayout.java'
+    }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+def patch = mc.tokenize('.')[2].toInteger()
+sourceSets.main.java.srcDir(patch <= 5 ? 'src/early/java' : patch <= 8 ? 'src/mid/java' : 'src/late/java')
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') {
+        include 'assets/**', 'logo.png'
+    }
+    inputs.properties(version: project.version, mc: mc, tc: target.tc)
+    filesMatching('fabric.mod.json') { expand version: project.version, mc: mc, tc: target.tc }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.named('check') { dependsOn 'regressionTest' }
+// Tests use the dependency-free JavaExec runner, not JUnit.
+tasks.named('test') { enabled = false }
