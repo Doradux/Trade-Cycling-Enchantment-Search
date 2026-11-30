@@ -8,7 +8,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.nbt.Tag;
-import net.minecraftforge.fml.ModList;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -29,8 +28,7 @@ final class BookCatalog {
             if (!enchantment.isTradeable()) return;
             ResourceLocation id = BuiltInRegistries.ENCHANTMENT.getKey(enchantment);
             if (id == null) return;
-            String modName = ModList.get().getModContainerById(id.getNamespace())
-                    .map(mod -> mod.getModInfo().getDisplayName()).orElse(id.getNamespace());
+            String modName = PlatformModNames.displayName(id.getNamespace());
             for (int level = enchantment.getMinLevel(); level <= enchantment.getMaxLevel(); level++) {
                 ItemStack icon = EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, level));
                 String label = enchantment.getFullname(level).getString();
