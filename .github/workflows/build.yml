@@ -61,3 +61,21 @@ jobs:
           name: fabric-1.21.1
           path: fabric-1.21.1/build/libs/trade-cycling-enchantment-search-fabric-1.21.1-1.2.0.jar
           if-no-files-found: error
+  neoforge-1-21-1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile and run regression checks
+        run: bash gradlew -p neoforge-1.21.1 clean build --console=plain
+      - name: Verify addon
+        run: python3 neoforge-1.21.1/verify_artifact.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neoforge-1.21.1
+          path: neoforge-1.21.1/build/libs/trade-cycling-enchantment-search-neoforge-1.21.1-1.2.0.jar
+          if-no-files-found: error
