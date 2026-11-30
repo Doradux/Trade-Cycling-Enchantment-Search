@@ -1,0 +1,43 @@
+name: Publish verified Fabric intermediate 1.21 ports
+on:
+  push:
+    branches: ['release/publish-fabric-1.21-mid']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"mc":"1.21.5","tc":"1.21.5-1.0.20","job":142030848085,"hash":"82496894c23b15eda7022767adc0e9fc1ef6042b7b42f19f506cbf1b5cd3ed0c","upstream":"tZFQXmUX"},{"mc":"1.21.7","tc":"1.21.7-1.0.19","job":142030848707,"hash":"cd348255a1337f8d709f41e7315f985ec6b51078cffff2bb4a395585d097cce9","upstream":"dRyLEQiG"},{"mc":"1.21.4","tc":"1.21.4-1.0.20","job":142030848726,"hash":"e54c88c4a9c818b59c17d34a25508db646723e03afcddbe1e389001bf919c957","upstream":"Qi9Krhbc"},{"mc":"1.21.6","tc":"1.21.6-1.0.19","job":142030848838,"hash":"7d46bf156ce43d909cb93178a66a260a4e71b40b6906f37ccac1404705a3f0c6","upstream":"vRzvpr9S"},{"mc":"1.21.9","tc":"1.21.9-1.0.19","job":142030848869,"hash":"e5bc4f4301b4dd9cf34e6da7bf2c9705be43ad607ce152db26b92a935599456f","upstream":"8gUJobPK"},{"mc":"1.21.8","tc":"1.21.8-1.0.20","job":142030848905,"hash":"26e339a76452a723bfdc7ebffa52def453559036ce602c9b048281bed278a679","upstream":"OEQWLuja"},{"mc":"1.21.3","tc":"1.21.3-1.0.15","job":142030848943,"hash":"5e49b84455a181ed0a9812620740e178b0a0af161b6acbbbe6a801f2b7efb15e","upstream":"aYrM4NZY"},{"mc":"1.21.10","tc":"1.21.10-1.0.20","job":142030849170,"hash":"c6047e72880cd430574e2976d2882c8f0959d49333aed5c5ce671667a79dcdb8","upstream":"U95L1wcI"}]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MC: ${{ matrix.mc }}
+      TC: ${{ matrix.tc }}
+      JOB: ${{ matrix.job }}
+      HASH: ${{ matrix.hash }}
+      UPSTREAM: ${{ matrix.upstream }}
+    steps:
+      - name: Verify originating job and exact JAR hash
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/actions/runs/46470532981 --jq '.head_sha' | grep -Fx c0bf7f26a50d77405c2946865972cb637f626d25
+          gh api repos/$GH_REPO/actions/jobs/$JOB --jq '[.run_id,.name,.conclusion] | @tsv' | grep -Fx "$(printf '46470532981\tfabric-1-21-mid (%s, %s)\tsuccess' "$MC" "$TC")"
+          gh run download 46470532981 -n "fabric-$MC" -D verified
+          cd verified
+          test "$(find . -type f | wc -l)" -eq 1
+          echo "$HASH  trade-cycling-enchantment-search-fabric-$MC-1.2.0.jar" | sha256sum -c -
+      - name: Publish only hash-verified JAR
+        run: |
+          set -euo pipefail
+          tag="v1.2.0-fabric-$MC"
+          jar="verified/trade-cycling-enchantment-search-fabric-$MC-1.2.0.jar"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release download "$tag" -p "$(basename "$jar")" -D existing
+            cmp "$jar" "existing/$(basename "$jar")"
+          else
+            gh release create "$tag" "$jar" --target c0bf7f26a50d77405c2946865972cb637f626d25 --title "v1.2.0 - Fabric $MC" --notes "Clean build against Minecraft $MC and Trade Cycling $TC (Modrinth $UPSTREAM). Java 21, 488 regression checks, metadata, translations, mixins, remapped classes and SHA256 verified. CI job: https://github.com/$GH_REPO/actions/runs/46470532981/job/$JOB. SHA256: $HASH. Minecraft was not launched; visual/runtime and Quilt compatibility remain unverified." --latest=false
+          fi
