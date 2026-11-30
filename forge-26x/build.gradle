@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def mc = providers.gradleProperty('mc').getOrElse('26.1.2')
+def targets = [
+    '26.1': [loader: '62.0.9', upstream: 'maven.modrinth:qpPoAL6m:12BFEsTv', tc: '1.0.23+26.1.2'],
+    '26.1.1': [loader: '63.0.2', upstream: 'maven.modrinth:qpPoAL6m:12BFEsTv', tc: '1.0.23+26.1.2'],
+    '26.1.2': [loader: '64.0.0', upstream: 'maven.modrinth:qpPoAL6m:12BFEsTv', tc: '1.0.23+26.1.2'],
+    '26.2': [loader: '65.0.0', upstream: 'curse.maven:trade-cycling-570431:9155579', tc: '1.0.23+26.2'],
+    '26.3': [loader: '66.0.0', upstream: 'maven.modrinth:qpPoAL6m:lJJbhz7o', tc: '1.0.23+26.3']
+]
+def target = targets[mc]
+if (target == null) throw new GradleException('Unsupported Minecraft version: ' + mc)
+base { archivesName = 'trade-cycling-enchantment-search-forge-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+minecraft {
+    mappings channel: 'official', version: mc
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${mc}-${target.loader}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
+    compileOnly target.upstream
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java' }
+    from('../fabric-26x/src/main/java') { include '**/SearchMerchantScreen.java', '**/BookCatalog.java' }
+    from(mc.startsWith('26.1') ? '../fabric-26x/src/mc26_1/java' : '../fabric-26x/src/mc26_2/java') { include '**/PlatformScreen.java' }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') { include 'assets/**', 'logo.png' }
+    inputs.properties(version: project.version, mc: mc, loader: target.loader, tc: target.tc)
+    filesMatching('META-INF/mods.toml') { expand version: project.version, mc: mc, loader: target.loader, tc: target.tc }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.named('check') { dependsOn 'regressionTest' }
+tasks.named('test') { enabled = false }
