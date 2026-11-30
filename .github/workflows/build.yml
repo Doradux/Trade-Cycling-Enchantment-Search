@@ -255,3 +255,27 @@ jobs:
           name: neoforge-${{ matrix.mc }}
           path: neoforge-26x/build/libs/trade-cycling-enchantment-search-neoforge-${{ matrix.mc }}-1.2.0.jar
           if-no-files-found: error
+  forge-26x:
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"mc":"26.1","loader":"62.0.9"},{"mc":"26.1.1","loader":"63.0.2"},{"mc":"26.1.2","loader":"64.0.0"},{"mc":"26.2","loader":"65.0.0"},{"mc":"26.3","loader":"66.0.0"}]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+      - name: Compile and run regression checks
+        run: gradle -p forge-26x -Pmc=${{ matrix.mc }} clean build --console=plain
+      - name: Verify addon
+        run: python3 forge-26x/verify_artifact.py ${{ matrix.mc }} ${{ matrix.loader }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forge-${{ matrix.mc }}
+          path: forge-26x/build/libs/trade-cycling-enchantment-search-forge-${{ matrix.mc }}-1.2.0.jar
+          if-no-files-found: error

@@ -45,7 +45,7 @@ For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat
 
 ## Supported releases
 
-- Forge: 1.20.1, 1.21.1, 1.21.11
+- Forge: 1.20.1, 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 - Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 - NeoForge: 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 
@@ -72,6 +72,7 @@ gradle -p forge-1.21.11 clean build
 for mc in 26.1 26.1.1 26.1.2 26.2 26.3; do
   gradle -p fabric-26x -Pmc="$mc" clean build
   gradle -p neoforge-26x -Pmc="$mc" clean build
+  gradle -p forge-26x -Pmc="$mc" clean build
 done
 ```
 
