@@ -17,7 +17,7 @@ import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MerchantMenu;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -253,18 +253,18 @@ final class SearchMerchantScreen extends MerchantScreen {
     boolean handleSearchKey(KeyEvent event) {
         int key = event.key();
         if (search == null || !panelOpen || !search.isFocused()) return false;
-        if (key == GLFW.GLFW_KEY_ESCAPE) {
+        if (key == InputConstants.KEY_ESCAPE) {
             search.setFocused(false);
             setFocused(null);
             return true;
         }
-        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) {
+        if (key == InputConstants.KEY_RETURN || key == InputConstants.KEY_NUMPADENTER) {
             if (!filtered.isEmpty()) select(filtered.get(offset));
             return true;
         }
-        if (key == GLFW.GLFW_KEY_DOWN || key == GLFW.GLFW_KEY_PAGE_DOWN) { page(ROWS); return true; }
-        if (key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_PAGE_UP) { page(-ROWS); return true; }
-        if (key == GLFW.GLFW_KEY_TAB) {
+        if (key == InputConstants.KEY_DOWN || key == InputConstants.KEY_PAGEDOWN) { page(ROWS); return true; }
+        if (key == InputConstants.KEY_UP || key == InputConstants.KEY_PAGEUP) { page(-ROWS); return true; }
+        if (key == InputConstants.KEY_TAB) {
             search.setFocused(false);
             if (!rows.isEmpty() && rows.get(0).visible) setFocused(rows.get(0));
             return true;

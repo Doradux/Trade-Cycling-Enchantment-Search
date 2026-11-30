@@ -107,6 +107,6 @@ final class ClientConfig {
         }
 
         @Override
-        public void onClose() { minecraft.setScreen(parent); }
+        public void onClose() { PlatformScreen.open(minecraft, parent); }
     }
 }

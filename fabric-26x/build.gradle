@@ -34,6 +34,7 @@ def sharedJava = tasks.register('syncSharedJava', Sync) {
     into layout.buildDirectory.dir('generated/shared-java')
 }
 sourceSets.main.java.srcDir(sharedJava)
+sourceSets.main.java.srcDir(mc.startsWith('26.1') ? 'src/mc26_1/java' : 'src/mc26_2/java')
 sourceSets.test.java.srcDir('../src/test/java')
 tasks.named('processResources', ProcessResources).configure {
     from('../src/main/resources') {
