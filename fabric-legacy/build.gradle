@@ -23,7 +23,7 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation 'net.fabricmc:fabric-loader:0.16.14'
     modCompileOnly "maven.modrinth:qpPoAL6m:${target.dependency}"
-    modCompileOnly "com.terraformersmc:modmenu:${target.modmenu}"
+    modCompileOnly("com.terraformersmc:modmenu:${target.modmenu}") { transitive = false }
 }
 def sharedJava = tasks.register('syncSharedJava', Sync) {
     from('../src/main/java') { include '**/BookCatalog.java', '**/CycleGate.java', '**/SearchLayout.java' }
