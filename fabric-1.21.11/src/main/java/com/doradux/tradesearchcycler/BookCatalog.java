@@ -18,25 +18,25 @@ import java.util.List;
 import java.util.Locale;
 
 final class BookCatalog {
-    record Book(Identifier id, Holder<Enchantment> enchantment, int level, String label,
+    record Book(Identifier id, Holder<Enchantment> enchantment, net.minecraft.tags.TagKey<Enchantment> tag, int level, String label,
                 String modName, String searchText, ItemStack icon) { }
 
-    static List<Book> build() {
+    static List<Book> build(net.minecraft.tags.TagKey<Enchantment> tag, int minimum, int maximum) {
         var level = Minecraft.getInstance().level;
         if (level == null) return List.of();
         var registry = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
         List<Book> books = new ArrayList<>();
         registry.listElements().forEach(holder -> {
-            if (!holder.is(EnchantmentTags.TRADEABLE)) return;
+            if (!holder.is(tag)) return;
             Identifier id = holder.key().identifier();
             String modName = PlatformModNames.displayName(id.getNamespace());
-            for (int enchantmentLevel = holder.value().getMinLevel(); enchantmentLevel <= holder.value().getMaxLevel(); enchantmentLevel++) {
+            for (int enchantmentLevel = Math.max(minimum, holder.value().getMinLevel()); enchantmentLevel <= Math.min(maximum, holder.value().getMaxLevel()); enchantmentLevel++) {
                 ItemStack icon = new ItemStack(Items.ENCHANTED_BOOK);
                 var stored = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
                 stored.set(holder, enchantmentLevel);
                 icon.set(DataComponents.STORED_ENCHANTMENTS, stored.toImmutable());
                 String label = Enchantment.getFullname(holder, enchantmentLevel).getString();
-                books.add(new Book(id, holder, enchantmentLevel, label, modName,
+                books.add(new Book(id, holder, tag, enchantmentLevel, label, modName,
                         normalize(label + " " + id + " " + modName), icon));
             }
         });
@@ -45,7 +45,7 @@ final class BookCatalog {
         return List.copyOf(books);
     }
 
-    static boolean tradeable(Book book) { return book.enchantment().is(EnchantmentTags.TRADEABLE); }
+    static boolean tradeable(Book book) { return book.enchantment().is(book.tag()); }
 
     static boolean contains(MerchantOffers offers, Book book) {
         for (var offer : offers) {

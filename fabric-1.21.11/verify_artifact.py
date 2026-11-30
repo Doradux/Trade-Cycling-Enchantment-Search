@@ -16,7 +16,7 @@ with ZipFile(jar_path) as jar:
         assert f"{package}/{cls}.class" in jar.namelist()
     mixins = json.loads(jar.read("trade_search_cycler.mixins.json"))
     assert mixins["package"] == "com.doradux.tradesearchcycler.mixin"
-    assert set(mixins["client"]) == {"KeyboardSearchMixin", "MinecraftScreenMixin"}
+    assert set(mixins["client"]) == {"KeyboardSearchMixin", "MinecraftScreenMixin", "MerchantInteractionMixin", "VanillaMapListingMixin", "VanillaBookListingMixin"}
     for cls in mixins["client"]:
         assert f"com/doradux/tradesearchcycler/{cls}.class" not in jar.namelist()
     screen = jar.read("com/doradux/tradesearchcycler/SearchMerchantScreen.class")
