@@ -207,3 +207,27 @@ jobs:
           name: forge-1.21.11
           path: forge-1.21.11/build/libs/trade-cycling-enchantment-search-forge-1.21.11-1.2.0.jar
           if-no-files-found: error
+  fabric-26x:
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['26.1', '26.1.1', '26.1.2', '26.2', '26.3']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+      - name: Compile and run regression checks
+        run: gradle -p fabric-26x -Pmc=${{ matrix.mc }} clean build --console=plain
+      - name: Verify unobfuscated addon
+        run: python3 fabric-26x/verify_artifact.py ${{ matrix.mc }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-${{ matrix.mc }}
+          path: fabric-26x/build/libs/trade-cycling-enchantment-search-fabric-${{ matrix.mc }}-1.2.0.jar
+          if-no-files-found: error

@@ -1,0 +1,54 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def mc = providers.gradleProperty('mc').getOrElse('26.1.2')
+def targets = [
+    '26.1':   [upstream: 'xWYUI8bE', tc: '1.0.23+26.1.2', menu: '18.0.2', loader: '0.18.4'],
+    '26.1.1': [upstream: 'xWYUI8bE', tc: '1.0.23+26.1.2', menu: '18.0.2', loader: '0.18.4'],
+    '26.1.2': [upstream: 'xWYUI8bE', tc: '1.0.23+26.1.2', menu: '18.0.2', loader: '0.18.4'],
+    '26.2':   [upstream: 'TtF324s9', tc: '1.0.23+26.2', menu: '20.0.3', loader: '0.19.3'],
+    '26.3':   [upstream: 'FKbMeHEw', tc: '1.0.23+26.3', menu: '21.0.0', loader: '0.19.3']
+]
+def target = targets[mc]
+if (target == null) throw new GradleException("Unsupported Minecraft version: " + mc)
+base { archivesName = 'trade-cycling-enchantment-search-fabric-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/'; content { includeGroup 'com.terraformersmc' } }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    implementation "net.fabricmc:fabric-loader:${target.loader}"
+    compileOnly "maven.modrinth:qpPoAL6m:${target.upstream}"
+    compileOnly "com.terraformersmc:modmenu:${target.menu}"
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') {
+        include '**/CycleGate.java', '**/SearchLayout.java'
+    }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.main.java.srcDir(mc.startsWith('26.1') ? 'src/mc26_1/java' : 'src/mc26_2/java')
+sourceSets.test.java.srcDir('../src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') {
+        include 'assets/**', 'logo.png'
+    }
+    inputs.properties(version: project.version, mc: mc, loader: target.loader, tc: target.tc)
+    filesMatching('fabric.mod.json') { expand version: project.version, mc: mc, loader: target.loader, tc: target.tc }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.named('check') { dependsOn 'regressionTest' }
+// Tests use the dependency-free JavaExec runner, not JUnit.
+tasks.named('test') { enabled = false }
