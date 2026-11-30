@@ -20,11 +20,12 @@ dependencies {
 }
 def sharedJava = tasks.register('syncSharedJava', Sync) {
     from('../src/main/java') {
-        include '**/BookCatalog.java', '**/CycleGate.java', '**/SearchLayout.java', '**/SearchMerchantScreen.java'
+        include '**/BookCatalog.java', '**/CycleGate.java', '**/SearchLayout.java'
     }
     into layout.buildDirectory.dir('generated/shared-java')
 }
 sourceSets.main.java.srcDir(sharedJava)
+sourceSets.main.java.srcDir('src/experimental/java')
 sourceSets.test.java.srcDir('../src/test/java')
 tasks.named('processResources', ProcessResources).configure {
     from('../src/main/resources') {
@@ -39,5 +40,10 @@ tasks.register('regressionTest', JavaExec) {
     classpath = files(sourceSets.test.output, sourceSets.main.output)
     mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
 }
-tasks.named('check') { dependsOn 'regressionTest' }
+tasks.register('tradeRulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.TradeRulesTests'
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
 tasks.named('test') { classpath = files(sourceSets.test.output, sourceSets.main.output) }
