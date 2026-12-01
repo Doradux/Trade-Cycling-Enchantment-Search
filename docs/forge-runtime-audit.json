@@ -2,6 +2,24 @@
   "total": 27,
   "passed": [
     {
+      "minecraft": "1.19",
+      "forge": "41.1.0",
+      "sha256": "867990d68864af4c2686d4896cd1a831035ce3dade04d5804588101b328163c4",
+      "seconds": 39.4
+    },
+    {
+      "minecraft": "1.19.1",
+      "forge": "42.0.9",
+      "sha256": "f9b329a230bcbca51ae4c31d26d1a23798bd3a6d2384deb6adf5db861bd5403b",
+      "seconds": 39.4
+    },
+    {
+      "minecraft": "1.19.2",
+      "forge": "43.5.0",
+      "sha256": "551767ff4add5f9e6123c6b4ce1712b8d86b8f923014358c01b8ac9d9dd4988a",
+      "seconds": 38.4
+    },
+    {
       "minecraft": "1.19.3",
       "forge": "44.1.0",
       "sha256": "65951ee404126df062ae678d660bf5ebe3580e1498c9b6faf33215c876e3db19",
@@ -64,9 +82,6 @@
   ],
   "pending": [
     "1.18.2",
-    "1.19",
-    "1.19.1",
-    "1.19.2",
     "1.21.3",
     "1.21.4",
     "1.21.5",

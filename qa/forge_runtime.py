@@ -71,7 +71,7 @@ def main():
             if d.get('version_id'):dep(rt.get_json(f'https://api.modrinth.com/v2/version/{d["version_id"]}'))
             else:raise RuntimeError('Unresolved required dependency '+str(d))
     dep(upstream)
-    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-1.21.11' if MC=='1.21.11' else 'forge-pre120' if MC in ('1.19.3','1.19.4') else 'forge-nbt')
+    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-1.21.11' if MC=='1.21.11' else 'forge-pre120' if MC in ('1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt')
     shutil.copy2(probe_root/'build/libs/local-forge-runtime-probe-1.0.0.jar',mods/'local-forge-runtime-probe.jar')
     natives=INSTANCE/'natives';natives.mkdir(exist_ok=True)
     merged={}

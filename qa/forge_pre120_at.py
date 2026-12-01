@@ -3,7 +3,7 @@ import re
 root=Path(__file__).resolve().parents[1]
 cache=Path.home()/'.gradle/caches/forge_gradle'
 target='net.minecraft.world.entity.npc.VillagerTrades$TreasureMapForEmeralds'
-for mc in ('1.19.3','1.19.4'):
+for mc in ('1.19','1.19.1','1.19.2','1.19.3','1.19.4'):
     m=(cache/f'minecraft_repo/versions/{mc}/client_mappings.txt').read_text(encoding='utf-8').splitlines()
     s=(cache/f'mcp_repo/de/oceanlabs/mcp/mcp_config/{mc}/mcp_config-{mc}-obf_to_srg.tsrg').read_text(encoding='utf-8').splitlines()
     i=next(i for i,l in enumerate(m) if l.startswith(target+' -> '))
