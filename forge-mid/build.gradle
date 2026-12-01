@@ -5,9 +5,10 @@ plugins {
 group = 'com.doradux.tradesearchcycler'
 version = '1.2.0'
 def mc = providers.gradleProperty('mc').getOrElse('1.21.10')
-if (!(mc in ['1.21.9','1.21.10'])) throw new GradleException('Unsupported target '+mc)
+if (!(mc in ['1.21.6','1.21.7','1.21.8','1.21.9','1.21.10'])) throw new GradleException('Unsupported target '+mc)
 def target = new groovy.json.JsonSlurper().parse(file('../docs/forge-targets.json'))[mc]
 def major = target.forge.tokenize('.')[0]
+def oldKeys = mc in ['1.21.6','1.21.7','1.21.8']
 base { archivesName = 'trade-cycling-enchantment-search-forge-' + mc }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 minecraft {
@@ -30,7 +31,7 @@ def sharedJava = tasks.register('syncSharedJava', Sync) {
     from('../fabric-1.20.1/src/experimental/java') { include '**/TradeRules.java' }
     from('../fabric-1.21-mid/src/main/java') { include '**/MerchantContext.java' }
     from('../fabric-1.21-mid/src/palette6/java') { include '**/TradePalette.java' }
-    from('../fabric-1.21-mid/src/late/java') { include '**/SearchMerchantScreen.java' }
+    from('../fabric-1.21-mid/src/'+(oldKeys?'mid':'late')+'/java') { include '**/SearchMerchantScreen.java' }
     from('../fabric-1.21-mid/src/catalog5/java') {
         include '**/BookCatalog.java', '**/TradeCatalog.java', '**/TradeListingMetadata.java'
         filter { line -> line.replace('if (listing instanceof TradeListingMetadata metadata) {', 'TradeListingMetadata metadata = ForgeTradeListings.metadata(listing); if (metadata != null) {') }
@@ -38,10 +39,15 @@ def sharedJava = tasks.register('syncSharedJava', Sync) {
     into layout.buildDirectory.dir('generated/shared-java')
 }
 sourceSets.main.java.srcDir(sharedJava)
+sourceSets.main.java.srcDir(oldKeys ? 'src/oldKeys/java' : 'src/newKeys/java')
 sourceSets.test.java.srcDir('../src/test/java')
 sourceSets.test.java.srcDir('../fabric-1.20.1/src/test/java')
 tasks.named('processResources', ProcessResources).configure {
     from('../src/main/resources') { include 'assets/**', 'logo.png' }
+    def pack = mc == '1.21.6' ? 63 : oldKeys ? 64 : 69
+    inputs.property 'packFormat', pack
+    filesMatching('pack.mcmeta') { filter { oldKeys ? '{"pack":{"description":"Trade Cycling: Enchantment Search","pack_format":'+pack+'}}' : it } }
+
     inputs.properties(version: project.version, mc: mc, forge: target.forge, major: major, tc: target.upstream_version)
     filesMatching('META-INF/mods.toml') { expand version: project.version, mc: mc, forge: target.forge, major: major, tc: target.upstream_version }
 }

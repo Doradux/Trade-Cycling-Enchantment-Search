@@ -26,7 +26,7 @@ def main():
     manifest=json.loads((PARENT/'verified-forge-ports'/f'{MC}.json').read_text())
     jar=PARENT/'verified-forge-ports'/manifest['file']
     assert rt.digest(jar,'sha256')==manifest['sha256']
-    java=rt.java_exe(25 if MC.startswith('26.') else 21 if MC in ('1.20.6','1.21','1.21.1','1.21.9','1.21.10','1.21.11') else 17)
+    java=rt.java_exe(25 if MC.startswith('26.') else 21 if MC in ('1.20.6','1.21','1.21.1','1.21.3','1.21.4','1.21.5','1.21.6','1.21.7','1.21.8','1.21.9','1.21.10','1.21.11') else 17)
     m=rt.get_json('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json')
     e=next(v for v in m['versions'] if v['id']==MC)
     versiondir=INSTALL/'versions'/MC
@@ -78,7 +78,7 @@ def main():
                 if d.get('version_id'):dep(rt.get_json(f'https://api.modrinth.com/v2/version/{d["version_id"]}'))
                 else:raise RuntimeError('Unresolved required dependency '+str(d))
         dep(upstream)
-    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-26x' if MC.startswith('26.') else 'forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-mid' if MC in ('1.21.9','1.21.10') else 'forge-1.21.11' if MC=='1.21.11' else 'forge-pre120' if MC in ('1.18.2','1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt')
+    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-26x' if MC.startswith('26.') else 'forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-mid-legacy' if MC in ('1.21.3','1.21.4','1.21.5') else 'forge-mid' if MC in ('1.21.6','1.21.7','1.21.8','1.21.9','1.21.10') else 'forge-1.21.11' if MC=='1.21.11' else 'forge-pre120' if MC in ('1.18.2','1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt')
     shutil.copy2(probe_root/'build/libs/local-forge-runtime-probe-1.0.0.jar',mods/'local-forge-runtime-probe.jar')
     natives=INSTANCE/'natives';natives.mkdir(exist_ok=True)
     merged={}
