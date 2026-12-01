@@ -95,4 +95,4 @@ Requires [Trade Cycling](https://www.curseforge.com/minecraft/mc-mods/trade-cycl
 
 ### Quilt compatibility (in-game QA)
 
-Five exact existing Fabric-format addon builds have passed local Quilt core merchant QA; see [Quilt runtime audit](docs/quilt-runtime-audit.md) for hashes, checks and limitations. Other Quilt targets remain unverified.
+All 22 upstream Quilt pairings passed core merchant QA in Minecraft with exact SHA-256 matching. Nineteen existing Fabric-format JARs are unchanged; three independently built 1.2.1-quilt legacy JARs use the official 1.0.7 upstream. See [Quilt runtime audit](docs/quilt-runtime-audit.md) for hashes, checks and limitations.

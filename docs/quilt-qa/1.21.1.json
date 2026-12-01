@@ -10,7 +10,7 @@
   },
   "addon_file": "trade-cycling-enchantment-search-fabric-1.21.1-1.2.0.jar",
   "addon_sha256": "ad15a8509a03b2e67e0e40c72eb8494230fb7fdb8b0c2cbe5d43e2ab22e10867",
-  "startup": {
+  "setup": {
     "version": "1.21.1",
     "status": "passed",
     "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED",
@@ -42,6 +42,8 @@
     "stage": "integrated-world-real-merchant-qa",
     "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.21.1\\functional-stdout.log"
   },
+  "package_verification": null,
+  "silent_qa": false,
   "log_error_messages": [
     "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]"
   ]

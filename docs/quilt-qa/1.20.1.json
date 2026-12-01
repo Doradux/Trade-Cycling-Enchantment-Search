@@ -1,0 +1,55 @@
+{
+  "version": "1.20.1",
+  "upstream": {
+    "id": "9Vwmj6aI",
+    "version": "fabric-1.20.1-1.0.7",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-quilt-1.20.1-1.2.1-quilt.jar",
+  "addon_sha256": "13fb78ec8db0a82ded223fa4fd8a8615f5b773ca7924207c6b7ce0ce7d41e93d",
+  "setup": {
+    "version": "1.20.1",
+    "status": "prepared",
+    "addon_sha256": "13fb78ec8db0a82ded223fa4fd8a8615f5b773ca7924207c6b7ce0ce7d41e93d",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "9Vwmj6aI",
+      "rvI2dfzR"
+    ],
+    "stage": "setup-only",
+    "platform": "quilt",
+    "upstream": "9Vwmj6aI",
+    "addon_file": "trade-cycling-enchantment-search-quilt-1.20.1-1.2.1-quilt.jar"
+  },
+  "functional": {
+    "version": "1.20.1",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 33.3,
+    "addon_sha256": "13fb78ec8db0a82ded223fa4fd8a8615f5b773ca7924207c6b7ce0ce7d41e93d",
+    "upstream": "9Vwmj6aI",
+    "probe_sha256": "3d1374cfe2478145e7186ef09f382636f72e4f9f99caed5f953701bd6604d175",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.20.1\\functional-stdout.log"
+  },
+  "package_verification": {
+    "minecraft": "1.20.1",
+    "version": "1.2.1-quilt",
+    "file": "trade-cycling-enchantment-search-quilt-1.20.1-1.2.1-quilt.jar",
+    "sha256": "13fb78ec8db0a82ded223fa4fd8a8615f5b773ca7924207c6b7ce0ce7d41e93d",
+    "upstream_id": "9Vwmj6aI",
+    "upstream_sha512": "cf5050636a0c39c1a980b416c4c180d26cc2ed0d54acd5d278e85286b3fe34c2b07d69fe8a37008c3def0a87a6d83bbfa962e3130df75273edf025621620f62f",
+    "upstream_requirement": ">=1.20.1-1.0.7",
+    "metadata_and_class_checks": "passed",
+    "clean_build_regression": "see build log"
+  },
+  "silent_qa": true,
+  "log_error_messages": [
+    "Failed to verify authentication"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "version": "1.20.4",
+  "upstream": {
+    "id": "fmvZUa2M",
+    "version": "fabric-1.20.4-1.0.7",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-quilt-1.20.4-1.2.1-quilt.jar",
+  "addon_sha256": "80e78f0acb6336695463d4df9e7434b4fd6dda8163a893a34de9608bc6d4a534",
+  "setup": {
+    "version": "1.20.4",
+    "status": "prepared",
+    "addon_sha256": "80e78f0acb6336695463d4df9e7434b4fd6dda8163a893a34de9608bc6d4a534",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "BPX6fK06",
+      "fmvZUa2M"
+    ],
+    "stage": "setup-only",
+    "platform": "quilt",
+    "upstream": "fmvZUa2M",
+    "addon_file": "trade-cycling-enchantment-search-quilt-1.20.4-1.2.1-quilt.jar"
+  },
+  "functional": {
+    "version": "1.20.4",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 34.3,
+    "addon_sha256": "80e78f0acb6336695463d4df9e7434b4fd6dda8163a893a34de9608bc6d4a534",
+    "upstream": "fmvZUa2M",
+    "probe_sha256": "35e1bd329db67b8e8bf219ccfd1dd83ceeb7c4a6b03870bbe0e243b6b164d590",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.20.4\\functional-stdout.log"
+  },
+  "package_verification": {
+    "minecraft": "1.20.4",
+    "version": "1.2.1-quilt",
+    "file": "trade-cycling-enchantment-search-quilt-1.20.4-1.2.1-quilt.jar",
+    "sha256": "80e78f0acb6336695463d4df9e7434b4fd6dda8163a893a34de9608bc6d4a534",
+    "upstream_id": "fmvZUa2M",
+    "upstream_sha512": "090fbde3029a19c2c2eddce8db814cc82b9250a84c9f0d86c7a40753ba22ce431b740826ba5ce6afd807cb7fcee4f99df249d60789a6b93012c6d10ec8a348ff",
+    "upstream_requirement": ">=1.20.4-1.0.7",
+    "metadata_and_class_checks": "passed",
+    "clean_build_regression": "see build log"
+  },
+  "silent_qa": true,
+  "log_error_messages": [
+    "Failed to fetch user properties",
+    "Couldn't connect to realms"
+  ]
+}

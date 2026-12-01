@@ -1,0 +1,46 @@
+{
+  "version": "1.19.2",
+  "upstream": {
+    "id": "Hcju6Vth",
+    "version": "fabric-1.19.2-1.0.15",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-fabric-1.19.2-1.2.0.jar",
+  "addon_sha256": "0853ef692439df3704fcdedc4cfae0f31fc1c5283e30cc04e06ef66e5170f7c4",
+  "setup": {
+    "version": "1.19.2",
+    "status": "prepared",
+    "addon_sha256": "0853ef692439df3704fcdedc4cfae0f31fc1c5283e30cc04e06ef66e5170f7c4",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "6g95K303",
+      "Hcju6Vth"
+    ],
+    "stage": "setup-only",
+    "platform": "quilt",
+    "upstream": "Hcju6Vth"
+  },
+  "functional": {
+    "version": "1.19.2",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 45.5,
+    "addon_sha256": "0853ef692439df3704fcdedc4cfae0f31fc1c5283e30cc04e06ef66e5170f7c4",
+    "upstream": "Hcju6Vth",
+    "probe_sha256": "0cd38fd6dd41de32954e875ba30750f4573c830aab03f281b61534449d2743c0",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.19.2\\functional-stdout.log"
+  },
+  "package_verification": null,
+  "silent_qa": true,
+  "log_error_messages": [
+    "Failed to verify authentication",
+    "Failed to retrieve profile key pair",
+    "Failed to retrieve profile key pair"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "version": "1.20.2",
+  "upstream": {
+    "id": "zwealt1L",
+    "version": "fabric-1.20.2-1.0.7",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-quilt-1.20.2-1.2.1-quilt.jar",
+  "addon_sha256": "32cf4a4f77858233700fddb5c45bdfd6fec7d9228f4b99afae4029576c3d0145",
+  "setup": {
+    "version": "1.20.2",
+    "status": "prepared",
+    "detail": "No title probe marker",
+    "shutdown": "terminated-owned-test-process",
+    "exit_code": 1,
+    "seconds": 105.1,
+    "addon_sha256": "32cf4a4f77858233700fddb5c45bdfd6fec7d9228f4b99afae4029576c3d0145",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "8GVp7wDk",
+      "zwealt1L"
+    ],
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-runtime-b\\instances\\1.20.2\\smoke-stdout.log",
+    "stage": "setup-only",
+    "timestamp": "2026-12-01T17:58:37+0100",
+    "platform": "quilt",
+    "upstream": "zwealt1L",
+    "addon_file": "trade-cycling-enchantment-search-quilt-1.20.2-1.2.1-quilt.jar"
+  },
+  "functional": {
+    "version": "1.20.2",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 34.3,
+    "addon_sha256": "32cf4a4f77858233700fddb5c45bdfd6fec7d9228f4b99afae4029576c3d0145",
+    "upstream": "zwealt1L",
+    "probe_sha256": "2b93f48166f432ca31740a23634a071094c985e4364bb2fa265605af0e4356c8",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.20.2\\functional-stdout.log"
+  },
+  "package_verification": {
+    "minecraft": "1.20.2",
+    "version": "1.2.1-quilt",
+    "file": "trade-cycling-enchantment-search-quilt-1.20.2-1.2.1-quilt.jar",
+    "sha256": "32cf4a4f77858233700fddb5c45bdfd6fec7d9228f4b99afae4029576c3d0145",
+    "upstream_id": "zwealt1L",
+    "upstream_sha512": "c9589ceb2dd477ccedcb1159aa8b82deef8723608845495f684d98d10a04056bce3159ad70c0e8620752ff112ba835959a91c31772ddd09f9e4a42f035ec59b0",
+    "upstream_requirement": ">=1.20.2-1.0.7",
+    "metadata_and_class_checks": "passed",
+    "clean_build_regression": "see build log"
+  },
+  "silent_qa": true,
+  "log_error_messages": [
+    "Failed to verify authentication",
+    "Couldn't connect to realms"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": "1.21.7",
+  "upstream": {
+    "id": "dRyLEQiG",
+    "version": "fabric-1.21.7-1.0.19",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-fabric-1.21.7-1.2.0.jar",
+  "addon_sha256": "0ad243d7c2eed589a1da6c57c73192529e5ec454912871e564333c44deb61b2e",
+  "setup": {
+    "version": "1.21.7",
+    "status": "prepared",
+    "addon_sha256": "0ad243d7c2eed589a1da6c57c73192529e5ec454912871e564333c44deb61b2e",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "JntuF9Ul",
+      "dRyLEQiG"
+    ],
+    "stage": "setup-only",
+    "platform": "quilt",
+    "upstream": "dRyLEQiG"
+  },
+  "functional": {
+    "version": "1.21.7",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 36.3,
+    "addon_sha256": "0ad243d7c2eed589a1da6c57c73192529e5ec454912871e564333c44deb61b2e",
+    "upstream": "dRyLEQiG",
+    "probe_sha256": "b963db6beab431f0b505cd5665344b4ff2467eccf11fd939f72402e6329b7977",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.21.7\\functional-stdout.log"
+  },
+  "package_verification": null,
+  "silent_qa": true,
+  "log_error_messages": []
+}

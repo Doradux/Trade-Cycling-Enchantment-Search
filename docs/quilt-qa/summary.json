@@ -1,0 +1,256 @@
+[
+  {
+    "minecraft": "1.19.2",
+    "upstream": "Hcju6Vth",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.19.2-1.2.0.jar",
+    "sha256": "0853ef692439df3704fcdedc4cfae0f31fc1c5283e30cc04e06ef66e5170f7c4",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to verify authentication",
+      "Failed to retrieve profile key pair",
+      "Failed to retrieve profile key pair"
+    ]
+  },
+  {
+    "minecraft": "1.20.1",
+    "upstream": "9Vwmj6aI",
+    "addon_file": "trade-cycling-enchantment-search-quilt-1.20.1-1.2.1-quilt.jar",
+    "sha256": "13fb78ec8db0a82ded223fa4fd8a8615f5b773ca7924207c6b7ce0ce7d41e93d",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to verify authentication"
+    ]
+  },
+  {
+    "minecraft": "1.20.2",
+    "upstream": "zwealt1L",
+    "addon_file": "trade-cycling-enchantment-search-quilt-1.20.2-1.2.1-quilt.jar",
+    "sha256": "32cf4a4f77858233700fddb5c45bdfd6fec7d9228f4b99afae4029576c3d0145",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to verify authentication",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "1.20.4",
+    "upstream": "fmvZUa2M",
+    "addon_file": "trade-cycling-enchantment-search-quilt-1.20.4-1.2.1-quilt.jar",
+    "sha256": "80e78f0acb6336695463d4df9e7434b4fd6dda8163a893a34de9608bc6d4a534",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "1.20.5",
+    "upstream": "TEg4Zwjn",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.20.5-1.2.0.jar",
+    "sha256": "44318debf063116c419337e2d0a6c175735a169ea7d0b3f74b654ab1da96a0e0",
+    "status": "passed",
+    "silent_qa": false,
+    "errors": [
+      "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]"
+    ]
+  },
+  {
+    "minecraft": "1.20.6",
+    "upstream": "pCRH0GhH",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.20.6-1.2.0.jar",
+    "sha256": "e1c531bc0c2f0c12fa2bb8b8abd9f81d19596766781503724f39958eb7ae002a",
+    "status": "passed",
+    "silent_qa": false,
+    "errors": [
+      "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]"
+    ]
+  },
+  {
+    "minecraft": "1.21",
+    "upstream": "MLsKtoqa",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21-1.2.0.jar",
+    "sha256": "f68dbe1f4df199717d133468bf245510e811c1b0dc160406f34aea823cf9a767",
+    "status": "passed",
+    "silent_qa": false,
+    "errors": [
+      "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]"
+    ]
+  },
+  {
+    "minecraft": "1.21.1",
+    "upstream": "MLsKtoqa",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.1-1.2.0.jar",
+    "sha256": "ad15a8509a03b2e67e0e40c72eb8494230fb7fdb8b0c2cbe5d43e2ab22e10867",
+    "status": "passed",
+    "silent_qa": false,
+    "errors": [
+      "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]"
+    ]
+  },
+  {
+    "minecraft": "1.21.3",
+    "upstream": "aYrM4NZY",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.3-1.2.0.jar",
+    "sha256": "88725fe5ee865bf083b24b520373a8490c0d0ee2edf3c8171fba7e04bba66d29",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": []
+  },
+  {
+    "minecraft": "1.21.4",
+    "upstream": "Qi9Krhbc",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.4-1.2.0.jar",
+    "sha256": "c78de661222ae7cfb83a7f642b37366706d8e5fb4375dece95dfa5c129ecda99",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": []
+  },
+  {
+    "minecraft": "1.21.5",
+    "upstream": "tZFQXmUX",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.5-1.2.0.jar",
+    "sha256": "07461b691e76c2d21c65e1a7552c14b0ae1fe2c807f4944a5f34e32d1dde3163",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch Realms feature flags"
+    ]
+  },
+  {
+    "minecraft": "1.21.6",
+    "upstream": "vRzvpr9S",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.6-1.2.0.jar",
+    "sha256": "8899aac7f2ef859dce75ac7c6d19d2feff097af1f4ee82fa899b3dbcb6361ffe",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": []
+  },
+  {
+    "minecraft": "1.21.7",
+    "upstream": "dRyLEQiG",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.7-1.2.0.jar",
+    "sha256": "0ad243d7c2eed589a1da6c57c73192529e5ec454912871e564333c44deb61b2e",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": []
+  },
+  {
+    "minecraft": "1.21.8",
+    "upstream": "OEQWLuja",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.8-1.2.0.jar",
+    "sha256": "c1c7a21708d29790ae2d112d817adfa46fbff12f23a35461914c4e6c8a962a49",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": []
+  },
+  {
+    "minecraft": "1.21.9",
+    "upstream": "8gUJobPK",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.9-1.2.0.jar",
+    "sha256": "b8dc6dd1bfc27504c730bad5177b8bf230e715c8804c11ecf95eb083030100af",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "1.21.10",
+    "upstream": "U95L1wcI",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.10-1.2.0.jar",
+    "sha256": "026b19bc4381795d3a74bf7e76928e778d69239bafef534aa22e7f790255494b",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "1.21.11",
+    "upstream": "PTZrdjTZ",
+    "addon_file": "trade-cycling-enchantment-search-fabric-1.21.11-1.2.0.jar",
+    "sha256": "5d16cd7fc1ec0202c75de9a8e1ff3c1180d6a63485abd7cb23713226af581988",
+    "status": "passed",
+    "silent_qa": false,
+    "errors": [
+      "Failed to fetch user properties",
+      "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "26.1",
+    "upstream": "xWYUI8bE",
+    "addon_file": "trade-cycling-enchantment-search-fabric-26.1-1.2.0.jar",
+    "sha256": "64e73d17ffe6858907138cfe2349a3126874efae08b3a570bdbc9ca98f21ba65",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "26.1.1",
+    "upstream": "xWYUI8bE",
+    "addon_file": "trade-cycling-enchantment-search-fabric-26.1.1-1.2.0.jar",
+    "sha256": "9236bf80029126af346033283bacd2df2d3c526cdb4325286d128ec7346d0cbc",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "26.1.2",
+    "upstream": "xWYUI8bE",
+    "addon_file": "trade-cycling-enchantment-search-fabric-26.1.2-1.2.0.jar",
+    "sha256": "b8b90409be6528708b35ec04529bd44d7c907cfbb237f7591d844eda3c76a454",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  },
+  {
+    "minecraft": "26.2",
+    "upstream": "TtF324s9",
+    "addon_file": "trade-cycling-enchantment-search-fabric-26.2-1.2.0.jar",
+    "sha256": "7f231c9253e8a7aab66410cde6082483111223ab20790e2bf144692b161ae03c",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms",
+      "Failed to retrieve profile key pair"
+    ]
+  },
+  {
+    "minecraft": "26.3",
+    "upstream": "FKbMeHEw",
+    "addon_file": "trade-cycling-enchantment-search-fabric-26.3-1.2.0.jar",
+    "sha256": "60131cf1790b8f51f4b7c4e9cb634a006dd98678d32aa9c68ffee80bd8269b9d",
+    "status": "passed",
+    "silent_qa": true,
+    "errors": [
+      "Failed to fetch user properties",
+      "Failed to fetch Realms feature flags",
+      "Couldn't connect to realms"
+    ]
+  }
+]

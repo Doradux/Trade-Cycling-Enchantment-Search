@@ -1,0 +1,46 @@
+{
+  "version": "26.1.2",
+  "upstream": {
+    "id": "xWYUI8bE",
+    "version": "fabric-1.0.23+26.1.2",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-fabric-26.1.2-1.2.0.jar",
+  "addon_sha256": "b8b90409be6528708b35ec04529bd44d7c907cfbb237f7591d844eda3c76a454",
+  "setup": {
+    "version": "26.1.2",
+    "status": "prepared",
+    "addon_sha256": "b8b90409be6528708b35ec04529bd44d7c907cfbb237f7591d844eda3c76a454",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "3dM0X6ou",
+      "xWYUI8bE"
+    ],
+    "stage": "setup-only",
+    "platform": "quilt",
+    "upstream": "xWYUI8bE"
+  },
+  "functional": {
+    "version": "26.1.2",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 27.8,
+    "addon_sha256": "b8b90409be6528708b35ec04529bd44d7c907cfbb237f7591d844eda3c76a454",
+    "upstream": "xWYUI8bE",
+    "probe_sha256": "ebb4eceb28e9f5925668389fa2f7dac483b489c1c67ca49765b40fd7a6d33ce6",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\26.1.2\\functional-stdout.log"
+  },
+  "package_verification": null,
+  "silent_qa": true,
+  "log_error_messages": [
+    "Failed to fetch user properties",
+    "Failed to fetch Realms feature flags",
+    "Couldn't connect to realms"
+  ]
+}
