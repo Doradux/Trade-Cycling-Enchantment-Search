@@ -1,0 +1,178 @@
+{
+  "26.3": {
+    "id": "FKbMeHEw",
+    "version": "fabric-1.0.23+26.3",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "26.2": {
+    "id": "TtF324s9",
+    "version": "fabric-1.0.23+26.2",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "26.1": {
+    "id": "xWYUI8bE",
+    "version": "fabric-1.0.23+26.1.2",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "26.1.1": {
+    "id": "xWYUI8bE",
+    "version": "fabric-1.0.23+26.1.2",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "26.1.2": {
+    "id": "xWYUI8bE",
+    "version": "fabric-1.0.23+26.1.2",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.11": {
+    "id": "PTZrdjTZ",
+    "version": "fabric-1.21.11-1.0.23",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21": {
+    "id": "MLsKtoqa",
+    "version": "fabric-1.21.1-1.0.23",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.1": {
+    "id": "MLsKtoqa",
+    "version": "fabric-1.21.1-1.0.23",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.10": {
+    "id": "U95L1wcI",
+    "version": "fabric-1.21.10-1.0.20",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.8": {
+    "id": "OEQWLuja",
+    "version": "fabric-1.21.8-1.0.20",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.5": {
+    "id": "tZFQXmUX",
+    "version": "fabric-1.21.5-1.0.20",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.4": {
+    "id": "Qi9Krhbc",
+    "version": "fabric-1.21.4-1.0.20",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.9": {
+    "id": "8gUJobPK",
+    "version": "fabric-1.21.9-1.0.19",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.7": {
+    "id": "dRyLEQiG",
+    "version": "fabric-1.21.7-1.0.19",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.6": {
+    "id": "vRzvpr9S",
+    "version": "fabric-1.21.6-1.0.19",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.20.1": {
+    "id": "9Vwmj6aI",
+    "version": "fabric-1.20.1-1.0.7",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.21.3": {
+    "id": "aYrM4NZY",
+    "version": "fabric-1.21.3-1.0.15",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.19.2": {
+    "id": "Hcju6Vth",
+    "version": "fabric-1.19.2-1.0.15",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.20.6": {
+    "id": "pCRH0GhH",
+    "version": "fabric-1.20.6-1.0.11",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.20.5": {
+    "id": "TEg4Zwjn",
+    "version": "fabric-1.20.5-1.0.11",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.20.4": {
+    "id": "fmvZUa2M",
+    "version": "fabric-1.20.4-1.0.7",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "1.20.2": {
+    "id": "zwealt1L",
+    "version": "fabric-1.20.2-1.0.7",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  }
+}

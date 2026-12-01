@@ -1,0 +1,22 @@
+{
+  "startup": {
+    "version": "1.20.2",
+    "status": "timeout",
+    "detail": "No title probe marker",
+    "shutdown": "terminated-owned-test-process",
+    "exit_code": 1,
+    "seconds": 105.1,
+    "addon_sha256": "f085edfb6feae3313102cd6d3da9f85049f9c7d1b8ad0764ed54a90bcddf13ee",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "8GVp7wDk",
+      "zwealt1L"
+    ],
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-runtime-b\\instances\\1.20.2\\smoke-stdout.log",
+    "stage": "startup-title-and-class-load",
+    "timestamp": "2026-12-01T17:58:37+0100",
+    "platform": "quilt",
+    "upstream": "zwealt1L"
+  },
+  "observed_loader_error": "Trade Cycling: Enchantment Search requires trade_cycling >=1.20.2-1.0.8; official Quilt-tagged upstream zwealt1L provides 1.20.2-1.0.7."
+}

@@ -1,0 +1,48 @@
+{
+  "version": "1.21",
+  "upstream": {
+    "id": "MLsKtoqa",
+    "version": "fabric-1.21.1-1.0.23",
+    "loaders": [
+      "fabric",
+      "quilt"
+    ]
+  },
+  "addon_file": "trade-cycling-enchantment-search-fabric-1.21-1.2.0.jar",
+  "addon_sha256": "f68dbe1f4df199717d133468bf245510e811c1b0dc160406f34aea823cf9a767",
+  "startup": {
+    "version": "1.21",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED",
+    "shutdown": "window-close",
+    "exit_code": 0,
+    "seconds": 22.3,
+    "addon_sha256": "f68dbe1f4df199717d133468bf245510e811c1b0dc160406f34aea823cf9a767",
+    "loader": "0.30.2",
+    "dependency_ids": [
+      "MLsKtoqa",
+      "oGwyXeEI"
+    ],
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-runtime-b\\instances\\1.21\\smoke-stdout.log",
+    "stage": "startup-title-and-class-load",
+    "timestamp": "2026-12-01T18:00:51+0100",
+    "platform": "quilt",
+    "upstream": "MLsKtoqa"
+  },
+  "functional": {
+    "version": "1.21",
+    "loader": "quilt 0.30.2",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only\n",
+    "exit_code": 0,
+    "seconds": 33.2,
+    "addon_sha256": "f68dbe1f4df199717d133468bf245510e811c1b0dc160406f34aea823cf9a767",
+    "upstream": "MLsKtoqa",
+    "probe_sha256": "f8e4d615c89adfe55c2f87f26e5237e34287a1e161abf878ce10caa157a2d4fd",
+    "stage": "integrated-world-real-merchant-qa",
+    "log": "C:\\Users\\kakyg\\TradeCyclingTest\\quilt-functional-qa\\instances\\1.21\\functional-stdout.log"
+  },
+  "log_error_messages": [
+    "Error parsing option value 4 for option Simulation Distance: Value 4 outside of range [5:33]"
+  ]
+}

@@ -92,3 +92,7 @@ GitHub Actions builds each supported target and runs the regression checks witho
 **Created by Doradux.**
 
 Requires [Trade Cycling](https://www.curseforge.com/minecraft/mc-mods/trade-cycling) by **henkelmax**.
+
+### Quilt compatibility (in-game QA)
+
+Five exact existing Fabric-format addon builds have passed local Quilt core merchant QA; see [Quilt runtime audit](docs/quilt-runtime-audit.md) for hashes, checks and limitations. Other Quilt targets remain unverified.
