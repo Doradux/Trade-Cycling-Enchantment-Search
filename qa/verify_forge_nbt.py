@@ -4,8 +4,8 @@ from zipfile import ZipFile
 root=Path(__file__).resolve().parents[1]
 mc=sys.argv[1]
 t=json.loads((root/'docs/forge-targets.json').read_text())[mc]
-modern=mc in ('1.20.6','1.21','1.21.1','1.21.11')
-module='forge-1.21.11' if mc=='1.21.11' else 'forge-1.21.1' if modern else 'forge-pre120' if mc in ('1.18.2','1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt'
+modern=mc in ('1.20.6','1.21','1.21.1','1.21.9','1.21.10','1.21.11')
+module='forge-mid' if mc in ('1.21.9','1.21.10') else 'forge-1.21.11' if mc=='1.21.11' else 'forge-1.21.1' if modern else 'forge-pre120' if mc in ('1.18.2','1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt'
 jar=root/module/'build/libs'/f'trade-cycling-enchantment-search-forge-{mc}-1.2.0.jar'
 upstream=root.parent/'forge-upstream'/t['file']
 assert hashlib.sha512(upstream.read_bytes()).hexdigest()==t['sha512']
