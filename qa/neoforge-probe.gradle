@@ -1,0 +1,20 @@
+sourceSets {
+    neoForgeProbe {
+        java.srcDir '../qa/neoforge-26x/java'
+        resources.srcDir '../qa/neoforge-26x/resources'
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+tasks.named('processNeoForgeProbeResources') {
+    def mc = providers.gradleProperty('mc').getOrElse('26.1.2')
+    def pack = mc.startsWith('26.1') ? '[84,0]' : mc == '26.2' ? '[88,0]' : '[97,1]'
+    inputs.property 'packFormat', pack
+    filesMatching('pack.mcmeta') { filter { it.replace('[84,0]', pack) } }
+}
+tasks.register('neoForgeProbeJar', Jar) {
+    dependsOn tasks.named('neoForgeProbeClasses')
+    from sourceSets.neoForgeProbe.output
+    archiveBaseName = 'local-neoforge-runtime-probe'
+    archiveVersion = '1.0.0'
+}

@@ -3,6 +3,7 @@ package com.doradux.tradesearchcycler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -10,6 +11,11 @@ import net.neoforged.bus.api.SubscribeEvent;
 public final class ClientTradeSearch {
     public static void register() {
         NeoForge.EVENT_BUS.register(new ClientTradeSearch());
+    }
+
+    @SubscribeEvent
+    public void interact(PlayerInteractEvent.EntityInteractSpecific event) {
+        if (event.getEntity() == Minecraft.getInstance().player) MerchantContext.remember(event.getTarget());
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

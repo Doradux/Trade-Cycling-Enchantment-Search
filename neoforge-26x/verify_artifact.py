@@ -16,7 +16,7 @@ with ZipFile(jar_path) as jar:
     assert deps["minecraft"]["versionRange"] == f"[{mc}]"
     assert deps["trade_cycling"]["versionRange"] == f"[{tc},)"
     assert deps["neoforge"]["versionRange"] == f"[{loader_version},)"
-    for cls in ("PlatformScreen", "SearchMerchantScreen", "BookCatalog", "CycleGate", "SearchLayout", "ClientTradeSearch", "TradeSearchCycler", "PlatformCycling", "ClientConfig"):
+    for cls in ("PlatformScreen", "SearchMerchantScreen", "BookCatalog", "TradeCatalog", "TradePalette", "MerchantContext", "TradeRules", "TradeDataReader", "PlatformTradeData", "CycleGate", "SearchLayout", "ClientTradeSearch", "TradeSearchCycler", "PlatformCycling", "ClientConfig"):
         assert f"com/doradux/tradesearchcycler/{cls}.class" in jar.namelist()
     assert b"net/minecraft/client/gui/screens/inventory/MerchantScreen" in jar.read("com/doradux/tradesearchcycler/SearchMerchantScreen.class")
     assert jar.read(mod["logoFile"]) == (project.parent / "src/main/resources/logo.png").read_bytes()

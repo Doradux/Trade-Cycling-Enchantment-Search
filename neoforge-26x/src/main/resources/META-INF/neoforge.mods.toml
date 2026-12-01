@@ -5,10 +5,10 @@ license="MIT"
 [[mods]]
 modId="trade_search_cycler"
 version="${version}"
-displayName="Trade Cycling: Enchantment Search"
+displayName="Trade Cycling: Trade Search"
 authors="Doradux"
 logoFile="logo.png"
-description="Collapsible enchanted book search and automatic cycling for villager trades."
+description="Profession-aware villager trade catalogue, collapsible search and automatic cycling."
 
 [[dependencies.trade_search_cycler]]
 modId="neoforge"

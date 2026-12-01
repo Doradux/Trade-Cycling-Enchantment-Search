@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="doradux_neoforge_probe"
+version="1.0.0"
+displayName="Trade Cycling local NeoForge runtime probe"
+[[dependencies.doradux_neoforge_probe]]
+modId="trade_search_cycler"
+type="required"
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="CLIENT"

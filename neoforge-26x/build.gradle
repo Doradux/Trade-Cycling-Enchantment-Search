@@ -25,13 +25,33 @@ dependencies {
     compileOnly "maven.modrinth:qpPoAL6m:${target.upstream}"
 }
 def sharedJava = tasks.register('syncSharedJava', Sync) {
+    inputs.property 'catalogAdapterVersion', 1
+    inputs.property 'minecraftVersion', mc
+    // 26.3 unified entity interactions; earlier loaders still dispatch the specific event.
+    from('src/template/java') {
+        include '**/ClientTradeSearch.java'
+        filter { line -> mc == '26.3' ? line.replace('PlayerInteractEvent.EntityInteractSpecific', 'PlayerInteractEvent.EntityInteract') : line }
+    }
     from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java' }
-    from('../fabric-26x/src/main/java') { include '**/SearchMerchantScreen.java', '**/BookCatalog.java' }
+    from('../fabric-1.20.1/src/experimental/java') { include '**/TradeRules.java' }
+    from('../fabric-26x/src/main/java') {
+        include '**/SearchMerchantScreen.java', '**/BookCatalog.java', '**/TradeCatalog.java', '**/TradePalette.java', '**/MerchantContext.java', '**/TradeDataReader.java'
+        filesMatching('**/TradeDataReader.java') {
+            filter { line -> line.replace('import net.fabricmc.loader.api.FabricLoader;', 'import net.neoforged.fml.ModList;')
+                .replace('FabricLoader.getInstance().getAllMods()', 'ModList.get().getModFiles()')
+                .replace('if (mod.getMetadata().getId().equals("minecraft")) continue;', 'if (mod == ModList.get().getModFileById("minecraft")) continue;')
+                .replace('mod.findPath(resource)', 'mod.getFile().getContents()')
+                .replace('file.isPresent() && Files.isRegularFile(file.get())', 'file.containsFile(resource)')
+                .replace('Files.newInputStream(file.get())','file.openFile(resource)') }
+        }
+    }
+    from(mc == '26.3' ? '../fabric-26x/src/mc26_3/java' : '../fabric-26x/src/pre26_3/java') { include '**/PlatformTradeData.java' }
     from(mc.startsWith('26.1') ? '../fabric-26x/src/mc26_1/java' : '../fabric-26x/src/mc26_2/java') { include '**/PlatformScreen.java' }
     into layout.buildDirectory.dir('generated/shared-java')
 }
 sourceSets.main.java.srcDir(sharedJava)
 sourceSets.test.java.srcDir('../src/test/java')
+sourceSets.test.java.srcDir('../fabric-1.20.1/src/test/java')
 tasks.named('processResources', ProcessResources).configure {
     from('../src/main/resources') { include 'assets/**', 'logo.png' }
     inputs.properties(version: project.version, mc: mc, loader: target.loader, tc: target.tc)
@@ -43,5 +63,12 @@ tasks.register('regressionTest', JavaExec) {
     classpath = files(sourceSets.test.output, sourceSets.main.output)
     mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
 }
-tasks.named('check') { dependsOn 'regressionTest' }
+tasks.register('tradeRulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.TradeRulesTests'
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
 tasks.named('test') { enabled = false }
+
+apply from: '../qa/neoforge-probe.gradle'

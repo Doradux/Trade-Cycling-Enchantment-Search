@@ -1,0 +1,82 @@
+{
+  "26.1": {
+    "version": "26.1",
+    "loader": "26.1.0.19-beta",
+    "upstream_id": "nPBBou4F",
+    "file": "trade-cycling-trade-search-neoforge-26.1-1.2.0.jar",
+    "sha256": "2e0a098381f36af989f545f4d6ae873c990ac39bd43bcaaa362a7959f8473c67",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only",
+    "exit_code": 0,
+    "seconds": 26.1,
+    "shutdown": "window-close",
+    "dependencies": [
+      "nPBBou4F"
+    ],
+    "qa": "functional"
+  },
+  "26.1.1": {
+    "version": "26.1.1",
+    "loader": "26.1.1.15-beta",
+    "upstream_id": "nPBBou4F",
+    "file": "trade-cycling-trade-search-neoforge-26.1.1-1.2.0.jar",
+    "sha256": "b9ebd3b5ddc1bf91869402c384fcdab132cf321ef604b42c0a2b4828be8e5959",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only",
+    "exit_code": 0,
+    "seconds": 26.1,
+    "shutdown": "window-close",
+    "dependencies": [
+      "nPBBou4F"
+    ],
+    "qa": "functional"
+  },
+  "26.1.2": {
+    "version": "26.1.2",
+    "loader": "26.1.2.1-beta",
+    "upstream_id": "nPBBou4F",
+    "file": "trade-cycling-trade-search-neoforge-26.1.2-1.2.0.jar",
+    "sha256": "a49d6e3fbab8365a5b55868d1749a7d8632288c2af2cc6222a6529cf3a3a9bc4",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only",
+    "exit_code": 0,
+    "seconds": 26.1,
+    "shutdown": "window-close",
+    "dependencies": [
+      "nPBBou4F"
+    ],
+    "qa": "functional"
+  },
+  "26.2": {
+    "version": "26.2",
+    "loader": "26.2.0.0-beta",
+    "upstream_id": "OtS3dCuM",
+    "file": "trade-cycling-trade-search-neoforge-26.2-1.2.0.jar",
+    "sha256": "031d6efb0d3b1a28adc4b3259d66b430ec7facfcb7a0118a341e34d07826f886",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only",
+    "exit_code": 0,
+    "seconds": 27.1,
+    "shutdown": "window-close",
+    "dependencies": [
+      "OtS3dCuM"
+    ],
+    "qa": "functional"
+  },
+  "26.3": {
+    "version": "26.3",
+    "loader": "26.3.0.1-beta",
+    "upstream_id": "WerXmCp4",
+    "file": "trade-cycling-trade-search-neoforge-26.3-1.2.0.jar",
+    "sha256": "586435da3269fb2b673823c3a18501cd9502125dce017bd5776609d1f2782334",
+    "status": "passed",
+    "detail": "TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED\nSuperflat world generator verified\nFarmer opened actual addon merchant screen\nFarmer catalogue populated\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nFarmer entry is not enchanted book\nGolden carrot locked at higher tier\nKnown level-one offer found\nFarmer workstation palette sampled\nFarmer search matches golden carrot\nExisting exact offer stops cycling\nCycle request sent through real upstream connection\nCollapse stops automatic cycling\nNo new requests while collapsed\nExpand restores catalogue\nLibrarian opened actual addon screen\nLibrarian has distinct novice enchanted books\nProfession workstation palette differs\nIsolated singleplayer world only",
+    "exit_code": 0,
+    "seconds": 28.1,
+    "shutdown": "window-close",
+    "dependencies": [
+      "WerXmCp4"
+    ],
+    "qa": "functional"
+  }
+}
