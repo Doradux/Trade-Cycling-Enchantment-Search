@@ -4,8 +4,8 @@ from zipfile import ZipFile
 root=Path(__file__).resolve().parents[1]
 mc=sys.argv[1]
 t=json.loads((root/'docs/forge-targets.json').read_text())[mc]
-modern=mc in ('1.20.6','1.21','1.21.1')
-module='forge-1.21.1' if modern else 'forge-nbt'
+modern=mc in ('1.20.6','1.21','1.21.1','1.21.11')
+module='forge-1.21.11' if mc=='1.21.11' else 'forge-1.21.1' if modern else 'forge-nbt'
 jar=root/module/'build/libs'/f'trade-cycling-enchantment-search-forge-{mc}-1.2.0.jar'
 upstream=root.parent/'forge-upstream'/t['file']
 assert hashlib.sha512(upstream.read_bytes()).hexdigest()==t['sha512']
@@ -16,7 +16,7 @@ with ZipFile(jar) as z:
     m=tomllib.loads(z.read('META-INF/mods.toml').decode())
     assert m['mods'][0]['modId']=='trade_search_cycler' and m['mods'][0]['version']=='1.2.0'
     d={x['modId']:x['versionRange'] for x in m['dependencies']['trade_search_cycler']}
-    assert d['minecraft']==f'[{mc}]' and d['forge']==('[50.0.8]' if mc=='1.20.6' else f"[{t['forge']},)") and d['trade_cycling']==f"[{t['upstream_version']},)"
+    assert d['minecraft']==f'[{mc}]' and d['forge']==('[50.0.8]' if mc=='1.20.6' else '[61.2.4,62)' if mc=='1.21.11' else f"[{t['forge']},)") and d['trade_cycling']==f"[{t['upstream_version']},)"
     for c in ('TradeCatalog','TradePalette','TradeRules','SearchMerchantScreen','MerchantContext','ForgeTradeListings','ClientTradeSearch'):
         assert pkg+c+'.class' in names,c
     if modern:

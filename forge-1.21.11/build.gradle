@@ -51,3 +51,4 @@ tasks.register('tradeRulesTest', JavaExec) {
 }
 tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
 tasks.named('test') { enabled = false }
+apply from: '../qa/forge-probe.gradle'
