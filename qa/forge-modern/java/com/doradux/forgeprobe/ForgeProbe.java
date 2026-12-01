@@ -108,6 +108,10 @@ public final class ForgeProbe {
                     state.setName("TradeCycling Forge QA");
                     state.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
                     // Commands are executed on the isolated integrated server with explicit permission.
+                    state.setWorldType(state.getNormalPresetList().stream()
+                        .filter(entry -> entry.preset() != null && entry.preset().is(
+                            net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT))
+                        .findFirst().orElseThrow(() -> new IllegalStateException("Superflat preset unavailable")));
                     state.setGenerateStructures(false);
                     state.setAllowCommands(true);
                     state.setSeed("71231");
@@ -123,6 +127,9 @@ public final class ForgeProbe {
                 case 2 -> {
                     if(mc.player==null||mc.level==null||mc.screen!=null||mc.getSingleplayerServer()==null)return;
                     var server=mc.getSingleplayerServer();
+                    check(server.overworld().getChunkSource().getGenerator() instanceof
+                        net.minecraft.world.level.levelgen.FlatLevelSource,
+                        "Superflat world generator verified");
                     var uuid=mc.player.getUUID();
                     server.execute(()->{
                         var player=server.getPlayerList().getPlayer(uuid);
