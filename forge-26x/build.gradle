@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.29,8.0)'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def mc = providers.gradleProperty('mc').getOrElse('26.1.2')
+def targets = new groovy.json.JsonSlurper().parse(file('../docs/forge-targets.json'))
+def target = mc.startsWith('26.') ? targets[mc] : null
+if (target == null) throw new GradleException('Unsupported Minecraft version: ' + mc)
+base { archivesName = 'trade-cycling-enchantment-search-forge-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+minecraft {
+    mappings channel: 'official', version: mc
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${mc}-${target.forge}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
+    compileOnly "maven.modrinth:qpPoAL6m:${target.upstream_id}"
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java' }
+    from('../fabric-1.20.1/src/experimental/java') { include '**/TradeRules.java' }
+    from('../fabric-26x/src/main/java') {
+        include '**/SearchMerchantScreen.java', '**/BookCatalog.java', '**/TradeCatalog.java', '**/TradePalette.java', '**/MerchantContext.java', '**/TradeDataReader.java'
+        filesMatching('**/TradeDataReader.java') {
+            filter { line -> line.replace('import net.fabricmc.loader.api.FabricLoader;', 'import net.minecraftforge.fml.ModList;')
+                .replace('FabricLoader.getInstance().getAllMods()', 'ModList.getModFiles()')
+                .replace('if (mod.getMetadata().getId().equals("minecraft")) continue;', 'if (mod == ModList.getModFileById("minecraft")) continue;')
+                .replace('mod.findPath(resource)', 'mod.getFile().findResource(resource)')
+                .replace('file.isPresent() && Files.isRegularFile(file.get())', 'file != null && Files.isRegularFile(file)')
+                .replace('Files.newInputStream(file.get())','Files.newInputStream(file)') }
+        }
+    }
+    from(mc == '26.3' ? '../fabric-26x/src/mc26_3/java' : '../fabric-26x/src/pre26_3/java') { include '**/PlatformTradeData.java' }
+    from(mc.startsWith('26.1') ? '../fabric-26x/src/mc26_1/java' : '../fabric-26x/src/mc26_2/java') { include '**/PlatformScreen.java' }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.test.java.srcDir('../src/test/java')
+sourceSets.test.java.srcDir('../fabric-1.20.1/src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') { include 'assets/**', 'logo.png' }
+    def pack = mc.startsWith('26.1') ? '[84,0]' : mc == '26.2' ? '[88,0]' : '[97,1]'
+    inputs.property 'packFormat', pack
+    filesMatching('pack.mcmeta') { filter { it.replace('[84,0]', pack) } }
+
+    inputs.properties(version: project.version, mc: mc, loader: target.forge, tc: target.upstream_version)
+    filesMatching('META-INF/mods.toml') { expand version: project.version, mc: mc, loader: target.forge, tc: target.upstream_version }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.register('regressionTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+}
+tasks.register('tradeRulesTest', JavaExec) {
+    dependsOn testClasses
+    classpath = files(sourceSets.test.output, sourceSets.main.output)
+    mainClass = 'com.doradux.tradesearchcycler.TradeRulesTests'
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
+tasks.named('test') { enabled = false }
+
+apply from: '../qa/forge-probe.gradle'
