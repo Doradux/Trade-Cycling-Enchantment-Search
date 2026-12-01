@@ -1,0 +1,189 @@
+{
+  "1.19": {
+    "forge": "41.1.0",
+    "upstream_id": "Jz5v0hv9",
+    "upstream_version": "1.19-1.0.5",
+    "file": "trade-cycling-forge-1.19-1.0.5.jar",
+    "sha512": "47267c677fed7e07c3ac93e9ea4d6db02feb614ee4d974cf71b62a28685937546bb53dcbeb15c7406fe5466e2336da17c35a48d56b27e04ed9de127b0e0dab91"
+  },
+  "1.19.1": {
+    "forge": "42.0.9",
+    "upstream_id": "iPWZ2dnK",
+    "upstream_version": "1.19.1-1.0.5",
+    "file": "trade-cycling-forge-1.19.1-1.0.5.jar",
+    "sha512": "99a66619ddea6d4441c30b1aea63d0c207e4252d7fd4acb542bee6e64e37e3dad8ca2abab18ee097a23d54dff1a574db40e1d97c63dd2c86e473c5dec9127a79"
+  },
+  "1.19.2": {
+    "forge": "43.5.0",
+    "upstream_id": "ZH5GrE5Q",
+    "upstream_version": "1.19.2-1.0.15",
+    "file": "trade-cycling-forge-1.19.2-1.0.15.jar",
+    "sha512": "8cb1722c4078c38b3d290646dc232ce0c197076e85949e1b39dc787593836bcd90002357f5324ba7da3d4cdb1afa7a54e789526017351f4f65c3edbac18246f3"
+  },
+  "1.19.3": {
+    "forge": "44.1.0",
+    "upstream_id": "gu1FMLMz",
+    "upstream_version": "1.19.3-1.0.5",
+    "file": "trade-cycling-forge-1.19.3-1.0.5.jar",
+    "sha512": "7b7d1da95f77db1d0fbec2db1d9857ef95245a38b8b164e87f3a308c721af7ae7692e3b958c72d9ddff46f7509310931ff7b2ec345bb62fde0f4975134025593"
+  },
+  "1.19.4": {
+    "forge": "45.4.0",
+    "upstream_id": "eepRoMrF",
+    "upstream_version": "1.19.4-1.0.5",
+    "file": "trade-cycling-forge-1.19.4-1.0.5.jar",
+    "sha512": "9b1f72a40de3be3d65f5abf8b7dc8a93ba2c92b252cedfe35e2ee264e64c9718ea9c4a0dfdb5f1fa68eef9d835e0432f0b99f88fd2b1c1e0c1f8d0db32502025"
+  },
+  "1.20": {
+    "forge": "46.0.14",
+    "upstream_id": "dIv0shmh",
+    "upstream_version": "1.20-1.0.5",
+    "file": "trade-cycling-forge-1.20-1.0.5.jar",
+    "sha512": "192a919d5a6f38f7347eb5e319cd65071921a7150a5287aaad0e2bfe81c6c11aa0631f79719c518121b167212785f5204a0725aa83f344f849ed8725bddd7f71"
+  },
+  "1.20.1": {
+    "forge": "47.4.22",
+    "upstream_id": "W1h55dwF",
+    "upstream_version": "1.20.1-1.0.18",
+    "file": "trade-cycling-forge-1.20.1-1.0.18.jar",
+    "sha512": "17686ccd22f946eba90a68dd6b58601571a1cf1fdeb8ab277173d9e162e3937758620c362436077c1f2b9310ce53e78306baffad47d533efb6efe0251081ee3a"
+  },
+  "1.20.2": {
+    "forge": "48.1.0",
+    "upstream_id": "gTe56BWr",
+    "upstream_version": "1.20.2-1.0.8",
+    "file": "trade-cycling-forge-1.20.2-1.0.8.jar",
+    "sha512": "70f569a4a740cbe7ab3b28cbf15c7feafaeeb2ae76f9a2c9db465b7ba266ac04c34d9a095909c6f322cf1f5137cf300ff0a1c3343553806c3d19b7f1d58c42d8"
+  },
+  "1.20.4": {
+    "forge": "49.2.13",
+    "upstream_id": "eOBFr33d",
+    "upstream_version": "1.20.4-1.0.11",
+    "file": "trade-cycling-forge-1.20.4-1.0.11.jar",
+    "sha512": "03e30093f0d5ee978ec5ac914af4221e25caf52d504c320ba0240de8284b632d3b893040015a5dcbe93ea3bec0efece294e6fde7d45f5f50b119499b0ec44f10"
+  },
+  "1.20.6": {
+    "forge": "50.0.8",
+    "upstream_id": "LDJJV1Vr",
+    "upstream_version": "1.20.6-1.0.11",
+    "file": "trade-cycling-forge-1.20.6-1.0.11.jar",
+    "sha512": "539bf2d07d31e98e3ff5f6e8d21baf9bed615e8605e0eb83433aca72c6ff2655fe8239ee5aaf5e90e5b826d48362494e503effa280edc38649f0bf4ce54e4c97"
+  },
+  "1.21": {
+    "forge": "51.0.33",
+    "upstream_id": "rxBHwTyZ",
+    "upstream_version": "1.21.1-1.0.23",
+    "file": "trade-cycling-forge-1.21.1-1.0.23.jar",
+    "sha512": "444593000649fc037e3f8c3b6060391bfff08d244a0aad9782b43e17c192da1a3c7e3e8499c4f908fc1ab31c2f7433ba25114c70f8949bd00cd07abae28777ca"
+  },
+  "1.21.1": {
+    "forge": "52.1.20",
+    "upstream_id": "rxBHwTyZ",
+    "upstream_version": "1.21.1-1.0.23",
+    "file": "trade-cycling-forge-1.21.1-1.0.23.jar",
+    "sha512": "444593000649fc037e3f8c3b6060391bfff08d244a0aad9782b43e17c192da1a3c7e3e8499c4f908fc1ab31c2f7433ba25114c70f8949bd00cd07abae28777ca"
+  },
+  "1.21.3": {
+    "forge": "53.1.16",
+    "upstream_id": "HdptOVb9",
+    "upstream_version": "1.21.3-1.0.15",
+    "file": "trade-cycling-forge-1.21.3-1.0.15.jar",
+    "sha512": "503697a67931ccbc0dcf97657fd605a059217382162dbbd0268a3857125b8eac4e06fa2d15830d6db69b125e4730f6fc9f6bae15f774f3c3fdd5cb283f22ea6b"
+  },
+  "1.21.4": {
+    "forge": "54.1.22",
+    "upstream_id": "yG4lDysX",
+    "upstream_version": "1.21.4-1.0.18",
+    "file": "trade-cycling-forge-1.21.4-1.0.18.jar",
+    "sha512": "4888607911ac6a6fe52939073fc3c3cc820c624f013ac3f52ffdf0ff4621faffc94e4f0851358ce6e36e7831b8acfde5b85978b371a62ceda5f95ab5430670e6"
+  },
+  "1.21.5": {
+    "forge": "55.1.18",
+    "upstream_id": "zWR0ZF6q",
+    "upstream_version": "1.21.5-1.0.18",
+    "file": "trade-cycling-forge-1.21.5-1.0.18.jar",
+    "sha512": "8b5852294eeefaa59b567250a4f42d6331cb7f422a314a98905d81d7a2df1252e36a6d832d5a3ab06aaf32b21274393eea256e0f109b664600698c08d6e8b0e9"
+  },
+  "1.21.6": {
+    "forge": "56.0.9",
+    "upstream_id": "Gs2BPQ0L",
+    "upstream_version": "1.21.6-1.0.19",
+    "file": "trade-cycling-forge-1.21.6-1.0.19.jar",
+    "sha512": "b0a12cfd37bbfbb5d580c634a8e1a1ed0fa08a2d083c1b8765263b990425137abb5746f8b0dc5daa83827248b13479f2c3dd29fe84a2405ef25905dbb3e00bd8"
+  },
+  "1.21.7": {
+    "forge": "57.0.3",
+    "upstream_id": "noQwQXnP",
+    "upstream_version": "1.21.7-1.0.19",
+    "file": "trade-cycling-forge-1.21.7-1.0.19.jar",
+    "sha512": "140041b1847e1b4c7086700b4b4cbf239d7023ed516f04682a8eaa9e017b115ed90fd26d9032599171433981259614f1a663176e0aa757d9e3c6f3a2b6de726c"
+  },
+  "1.21.8": {
+    "forge": "58.1.26",
+    "upstream_id": "8HkA8hxb",
+    "upstream_version": "1.21.8-1.0.19",
+    "file": "trade-cycling-forge-1.21.8-1.0.19.jar",
+    "sha512": "9697f1c64155575ef856d58f47cfd441930b07da79ffa38f135e8dd60936047e83ef97ebfbba7335e38842c1536b1fec9976eff02919177e578fb7f1c4afad61"
+  },
+  "1.21.9": {
+    "forge": "59.0.5",
+    "upstream_id": "m2FXtudL",
+    "upstream_version": "1.21.9-1.0.19",
+    "file": "trade-cycling-forge-1.21.9-1.0.19.jar",
+    "sha512": "a14250bc1e6238f772754a4ff0321ae966bb84f6b204803ce0f20936819bfa9c2e6010ca8c17e13a9c9adcf6941fd85aacd498c4b783e48baa4025476094fa7a"
+  },
+  "1.21.10": {
+    "forge": "60.1.18",
+    "upstream_id": "TxIu28iW",
+    "upstream_version": "1.21.10-1.0.19",
+    "file": "trade-cycling-forge-1.21.10-1.0.19.jar",
+    "sha512": "8a76535bc4256d00bd3eb7a738cbb651306074cce57fb7d32ab203eeee16d3b53234f653f299d6e496874a3eb97e557d18442b28f56e78412e162810ef0735b5"
+  },
+  "1.21.11": {
+    "forge": "61.2.4",
+    "upstream_id": "oWNWEBKY",
+    "upstream_version": "1.21.11-1.0.23",
+    "file": "trade-cycling-forge-1.21.11-1.0.23.jar",
+    "sha512": "90fce3d8e00a5908e0c0fc16f666ed5a32b939fbfe868e88b22c7a80adb93a862745cdce16828ae335adcd99e92de2d9fe35eabde045ddf8ca9604e930f371b3"
+  },
+  "26.1": {
+    "forge": "62.0.9",
+    "upstream_id": "12BFEsTv",
+    "upstream_version": "1.0.23+26.1.2",
+    "file": "trade-cycling-forge-1.0.23+26.1.2.jar",
+    "sha512": "ad6a6c241f9d81ab69d1e4d24f6bf580621aaad10a595174ede46e20da650ccfd9a01c5f9e721aa73ff7db0b5f533b9147ad168e250a01eb66a1489162ce46e9"
+  },
+  "26.1.1": {
+    "forge": "63.0.2",
+    "upstream_id": "12BFEsTv",
+    "upstream_version": "1.0.23+26.1.2",
+    "file": "trade-cycling-forge-1.0.23+26.1.2.jar",
+    "sha512": "ad6a6c241f9d81ab69d1e4d24f6bf580621aaad10a595174ede46e20da650ccfd9a01c5f9e721aa73ff7db0b5f533b9147ad168e250a01eb66a1489162ce46e9"
+  },
+  "26.1.2": {
+    "forge": "64.1.5",
+    "upstream_id": "12BFEsTv",
+    "upstream_version": "1.0.23+26.1.2",
+    "file": "trade-cycling-forge-1.0.23+26.1.2.jar",
+    "sha512": "ad6a6c241f9d81ab69d1e4d24f6bf580621aaad10a595174ede46e20da650ccfd9a01c5f9e721aa73ff7db0b5f533b9147ad168e250a01eb66a1489162ce46e9"
+  },
+  "26.2": {
+    "forge": "65.1.5",
+    "upstream_id": "CF3r5BAz",
+    "upstream_version": "1.0.23+26.2",
+    "file": "trade-cycling-forge-1.0.23+26.2.jar",
+    "sha512": "0e06feb8dab9aa60d92494a49a81247b2bf9025fba69194b3fa48c7cae5c9d923403a690862704177b215ae1a81f68ac28607d65d5868e13df71ef6a0d0eede9"
+  },
+  "26.3": {
+    "forge": "66.1.9",
+    "upstream_id": "lJJbhz7o",
+    "upstream_version": "1.0.23+26.3",
+    "file": "trade-cycling-forge-1.0.23+26.3.jar",
+    "sha512": "1d067f7335aac9d4dcafeba6ae6adc7c39a810cdcca5b4a9a26181e5d90dc64f16681136e5c93b7b41d8f00c95c49582e3471692ece37a58431efb2557fb1dbc"
+  },
+  "1.18.2": {
+    "forge": "40.3.0",
+    "upstream_id": "CurseForge:3669601",
+    "upstream_version": "1.18.2-1.0.2"
+  }
+}

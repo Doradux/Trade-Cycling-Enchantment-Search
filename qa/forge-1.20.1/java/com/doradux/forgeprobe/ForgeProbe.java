@@ -108,7 +108,7 @@ public final class ForgeProbe {
                     var state=world.getUiState();
                     state.setName("TradeCycling Forge QA");
                     state.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
-                    state.setAllowCheats(true);
+                    // Commands are executed on the isolated integrated server with explicit permission.
                     state.setGenerateStructures(false);
                     state.setSeed("71231");
                     for(var child:world.children()) if(child instanceof AbstractButton button &&

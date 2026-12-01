@@ -4,38 +4,56 @@ plugins {
 }
 group = 'com.doradux.tradesearchcycler'
 version = '1.2.0'
-base { archivesName = 'trade-cycling-enchantment-search-forge-1.21.1' }
+def mc = providers.gradleProperty('mc').getOrElse('1.21.1')
+if (!(mc in ['1.20.6','1.21','1.21.1'])) throw new GradleException('Unsupported target '+mc)
+def targets = new groovy.json.JsonSlurper().parse(file('../docs/forge-targets.json'))
+def target = targets[mc]
+def major = target.forge.tokenize('.')[0]
+def forgeRange = mc == '1.20.6' ? '[50.0.8]' : '[' + target.forge + ',)'
+base { archivesName = 'trade-cycling-enchantment-search-forge-' + mc }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 minecraft {
-    mappings channel: 'official', version: '1.21.1'
+    mappings channel: 'official', version: mc
     reobf = false
+    // Vanilla factory metadata is read using verified Mojang/SRG field names.
 }
-repositories {
-    mavenCentral()
-    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
-}
+repositories { mavenCentral() }
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.21.1-52.0.1'
-    compileOnly 'maven.modrinth:qpPoAL6m:rxBHwTyZ'
+    minecraft "net.minecraftforge:forge:${mc}-${target.forge}"
+    compileOnly files("../../forge-upstream/${target.file}")
     implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
 }
 def sharedJava = tasks.register('syncSharedJava', Sync) {
-    from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java' }
-    from('../mc-1.21.1/src/main/java')
+    from('../src/main/java') { include '**/CycleGate.java', '**/SearchLayout.java', '**/MerchantContext.java', '**/TradeRules.java' }
+    from(mc == '1.20.6' ? '../mc-1.20.5-1.20.6/src/main/java' : '../mc-1.21.1/src/main/java') { include '**/BookCatalog.java' }
+    from('../fabric-components/src/profession/java') { include '**/SearchMerchantScreen.java' }
+    from(mc == '1.20.6' ? '../fabric-components/src/profession/java' : '../fabric-1.21.1/src/profession/java') {
+        include '**/TradeCatalog.java'
+        filter { line ->
+            line.replace('if (listing instanceof TradeListingMetadata metadata) {','{')
+                .replace('metadata.tradeSearch$previewMap()', 'ForgeTradeListings.previewMap(listing)')
+                .replace('listing instanceof TradeListingMetadata metadata && metadata.tradeSearch$isVanillaBook()', 'ForgeTradeListings.isVanillaBook(listing)')
+        }
+    }
+    from(mc == '1.20.6' ? '../src/main/java' : '../fabric-1.21.1/src/profession/java') { include '**/TradePalette.java' }
     into layout.buildDirectory.dir('generated/shared-java')
 }
 sourceSets.main.java.srcDir(sharedJava)
 sourceSets.test.java.srcDir('../src/test/java')
+sourceSets.test.java.srcDir('../fabric-1.20.1/src/test/java')
 tasks.named('processResources', ProcessResources).configure {
-    from('../src/main/resources') { include 'assets/**', 'logo.png' }
-    inputs.property 'version', project.version
-    filesMatching('META-INF/mods.toml') { expand version: project.version }
+    from('../src/main/resources') { include 'assets/**','logo.png','pack.mcmeta' }
+    inputs.properties(version: project.version, mc: mc, forgeRange: forgeRange, major: major, tc: target.upstream_version)
+    filesMatching('META-INF/mods.toml') { expand version: project.version, mc: mc, forgeRange: forgeRange, major: major, tc: target.upstream_version }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
-tasks.register('regressionTest', JavaExec) {
-    dependsOn testClasses
-    classpath = files(sourceSets.test.output, sourceSets.main.output)
-    mainClass = 'com.doradux.tradesearchcycler.RegressionTests'
+['regressionTest':'RegressionTests','tradeRulesTest':'TradeRulesTests'].each { taskName, className ->
+    tasks.register(taskName, JavaExec) {
+        dependsOn testClasses
+        classpath = files(sourceSets.test.output, sourceSets.main.output)
+        mainClass = 'com.doradux.tradesearchcycler.' + className
+    }
 }
-tasks.named('check') { dependsOn 'regressionTest' }
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
 tasks.named('test') { enabled = false }
+apply from: '../qa/forge-probe.gradle'

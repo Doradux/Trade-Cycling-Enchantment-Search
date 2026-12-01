@@ -1,11 +1,19 @@
 // Independent local test artifact, not part of assemble or the production mod.
+def probeRoot = project.file(project.file('qa').exists() ? 'qa' : '../qa')
+def probeMc = providers.gradleProperty('mc').getOrElse('1.20.1')
+def probeFormats = ['1.20':15, '1.20.1':15, '1.20.2':18, '1.20.4':22, '1.20.6':32, '1.21':34, '1.21.1':34]
 sourceSets {
     forgeProbe {
-        java.srcDir 'qa/forge-1.20.1/java'
-        resources.srcDir 'qa/forge-1.20.1/resources'
+        java.srcDir new File(probeRoot, 'forge-1.20.1/java')
+        resources.srcDir new File(probeRoot, 'forge-1.20.1/resources')
         compileClasspath += sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.runtimeClasspath
     }
+}
+tasks.named('processForgeProbeResources') {
+    inputs.property 'probeMc', probeMc
+    filesMatching('pack.mcmeta') { filter { it.replace('"pack_format":15', '"pack_format":' + probeFormats[probeMc]) } }
+    filesMatching('META-INF/mods.toml') { filter { it.replace('loaderVersion="[47,)"', 'loaderVersion="*"') } }
 }
 tasks.register('forgeProbeJar', Jar) {
     dependsOn tasks.named('forgeProbeClasses')
@@ -13,5 +21,7 @@ tasks.register('forgeProbeJar', Jar) {
     archiveBaseName = 'local-forge-runtime-probe'
     archiveVersion = '1.0.0'
 }
-reobf { forgeProbeJar {} }
-tasks.named('forgeProbeJar') { finalizedBy 'reobfForgeProbeJar' }
+if (!(probeMc in ['1.20.6','1.21','1.21.1'])) {
+    reobf { forgeProbeJar {} }
+    tasks.named('forgeProbeJar') { finalizedBy 'reobfForgeProbeJar' }
+}

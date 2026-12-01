@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[${major},)"
+license="MIT"
+[[mods]]
+modId="trade_search_cycler"
+version="${version}"
+displayName="Trade Cycling: Enchantment Search"
+authors="Doradux"
+logoFile="logo.png"
+description='''Profession-specific trade catalogue, tier locking, exact enchantment search and dynamic workstation colors.'''
+displayTest="IGNORE_SERVER_VERSION"
+[[dependencies.trade_search_cycler]]
+modId="forge"
+mandatory=true
+versionRange="[${forge},)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.trade_search_cycler]]
+modId="minecraft"
+mandatory=true
+versionRange="[${mc}]"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.trade_search_cycler]]
+modId="trade_cycling"
+mandatory=true
+versionRange="[${tc},)"
+ordering="AFTER"
+side="BOTH"

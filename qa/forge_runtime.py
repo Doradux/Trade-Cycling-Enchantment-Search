@@ -6,10 +6,11 @@ ROOT=Path(__file__).resolve().parents[1]
 PARENT=ROOT.parent
 sys.path.insert(0,str(PARENT/'runtime-audit'))
 import runtime_matrix as rt
-MC='1.20.1'
-FORGE='47.4.22'
+MC=sys.argv[1] if len(sys.argv)>1 else '1.20.1'
+TARGET=json.loads((ROOT/'docs/forge-targets.json').read_text())[MC]
+FORGE=TARGET['forge']
 BASE=PARENT/'forge-runtime-audit'
-INSTALL=BASE/'installation'
+INSTALL=BASE/('installation' if MC=='1.20.1' else f'installation-{MC}')
 INSTANCE=BASE/'instances'/MC
 for p in (INSTALL,INSTANCE):p.mkdir(parents=True,exist_ok=True)
 def main():
@@ -25,7 +26,7 @@ def main():
     manifest=json.loads((PARENT/'verified-forge-ports'/f'{MC}.json').read_text())
     jar=PARENT/'verified-forge-ports'/manifest['file']
     assert rt.digest(jar,'sha256')==manifest['sha256']
-    java=rt.java_exe(17)
+    java=rt.java_exe(21 if MC in ('1.20.6','1.21','1.21.1') else 17)
     m=rt.get_json('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json')
     e=next(v for v in m['versions'] if v['id']==MC)
     versiondir=INSTALL/'versions'/MC
@@ -39,14 +40,14 @@ def main():
     if not profilepath.exists() or not (INSTALL/'forge-install-ok.txt').exists():
         url=f'https://maven.minecraftforge.net/net/minecraftforge/forge/{MC}-{FORGE}/forge-{MC}-{FORGE}-installer.jar'
         with urllib.request.urlopen(urllib.request.Request(url+'.sha1',headers=rt.HEADER),timeout=30) as f:sha=f.read().decode().strip().split()[0]
-        installer=rt.fetch(url,BASE/'installer.jar',{'sha1':sha})
+        installer=rt.fetch(url,BASE/f'installer-{MC}.jar',{'sha1':sha})
         # Seed verified vanilla libraries to avoid unnecessary downloads.
         for lib in base['libraries']:
             d=lib.get('downloads',{}).get('artifact')
             if d and rt.allowed(lib):
                 rel=d['path']
                 rt.fetch(d['url'],INSTALL/'libraries'/rel,rt.sha_from(d),rt.OFFICIAL/'libraries'/rel)
-        with (BASE/'installer.log').open('wb') as log:
+        with (BASE/f'installer-{MC}.log').open('wb') as log:
             r=subprocess.run([str(java),'-jar',str(installer),'--installClient',str(INSTALL)],cwd=BASE,stdout=log,stderr=subprocess.STDOUT,timeout=240)
         if r.returncode or not profilepath.exists():raise RuntimeError('Forge installer failed; inspect installer.log')
         (INSTALL/'forge-install-ok.txt').write_text(ident)
@@ -70,7 +71,8 @@ def main():
             if d.get('version_id'):dep(rt.get_json(f'https://api.modrinth.com/v2/version/{d["version_id"]}'))
             else:raise RuntimeError('Unresolved required dependency '+str(d))
     dep(upstream)
-    shutil.copy2(ROOT/'build/libs/local-forge-runtime-probe-1.0.0.jar',mods/'local-forge-runtime-probe.jar')
+    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-nbt')
+    shutil.copy2(probe_root/'build/libs/local-forge-runtime-probe-1.0.0.jar',mods/'local-forge-runtime-probe.jar')
     natives=INSTANCE/'natives';natives.mkdir(exist_ok=True)
     merged={}
     for l in base['libraries']+profile['libraries']:
@@ -113,7 +115,7 @@ def main():
     game=rt.args_for(base['arguments']['game'])+rt.args_for(profile.get('arguments',{}).get('game',[]))
     full=['-Xms512m','-Xmx2500m']+[expand(v) for v in jvm]+[profile['mainClass']]+[expand(v) for v in game]+['--disableMultiplayer','--disableChat']
     argfile=INSTANCE/'launch.args';argfile.write_text('\n'.join(rt.quote_arg(x) for x in full),encoding='utf-8')
-    (INSTANCE/'options.txt').write_text('fullscreen:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:4\n',encoding='utf-8')
+    (INSTANCE/'options.txt').write_text('fullscreen:false\npauseOnLostFocus:false\nrenderDistance:4\nsimulationDistance:5\n',encoding='utf-8')
     marker=INSTANCE/'runtime-probe-pass.txt';fail=INSTANCE/'runtime-probe-fail.txt'
     marker.unlink(missing_ok=True);fail.unlink(missing_ok=True)
     log=INSTANCE/'stdout.log'

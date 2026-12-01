@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+group = 'com.doradux.tradesearchcycler'
+version = '1.2.0'
+def mc = providers.gradleProperty('mc').getOrElse('1.20.4')
+if (!(mc in ['1.20','1.20.2','1.20.4'])) throw new GradleException('Unsupported target '+mc)
+def targets = new groovy.json.JsonSlurper().parse(file('../docs/forge-targets.json'))
+def target = targets[mc]
+def major = target.forge.tokenize('.')[0]
+base { archivesName = 'trade-cycling-enchantment-search-forge-' + mc }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: mc
+    accessTransformer = file("src/at/${mc}/META-INF/accesstransformer.cfg")
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft "net.minecraftforge:forge:${mc}-${target.forge}"
+    compileOnly files("../../forge-upstream/${target.file}")
+}
+def sharedJava = tasks.register('syncSharedJava', Sync) {
+    from('../src/main/java') {
+        include '**/BookCatalog.java', '**/CycleGate.java', '**/SearchLayout.java', '**/MerchantContext.java', '**/TradeRules.java', '**/TradeCatalog.java', '**/TradePalette.java', '**/ForgeTradeListings.java', '**/PlatformModNames.java', '**/TradeSearchCycler.java', '**/ClientTradeSearch.java'
+        if (mc == '1.20') {
+            include '**/SearchMerchantScreen.java', '**/ClientConfig.java'
+            filesMatching('**/ClientConfig.java') { filter { line -> line.replace('SettingsScreen::new', '(minecraft, parent) -> new SettingsScreen(parent)') } }
+        }
+    }
+    if (mc != '1.20') {
+        from('../fabric-legacy/src/main/java') { include '**/SearchMerchantScreen.java' }
+        from('../forge-1.21.1/src/main/java') {
+            include '**/ClientConfig.java', '**/PlatformCycling.java'
+            filesMatching('**/ClientConfig.java') { filter { line -> line.replace('SettingsScreen::new', '(minecraft, parent) -> new SettingsScreen(parent)') } }
+        }
+    }
+    into layout.buildDirectory.dir('generated/shared-java')
+}
+sourceSets.main.java.srcDir(sharedJava)
+sourceSets.test.java.srcDir('../src/test/java')
+sourceSets.test.java.srcDir('../fabric-1.20.1/src/test/java')
+tasks.named('processResources', ProcessResources).configure {
+    from('../src/main/resources') { include 'assets/**','logo.png','pack.mcmeta' }
+    from("src/at/${mc}")
+    inputs.properties(version: project.version, mc: mc, forge: target.forge, major: major, tc: target.upstream_version)
+    filesMatching('META-INF/mods.toml') { expand version: project.version, mc: mc, forge: target.forge, major: major, tc: target.upstream_version }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+['regressionTest':'RegressionTests','tradeRulesTest':'TradeRulesTests'].each { taskName, className ->
+    tasks.register(taskName, JavaExec) {
+        dependsOn testClasses
+        classpath = files(sourceSets.test.output, sourceSets.main.output)
+        mainClass = 'com.doradux.tradesearchcycler.' + className
+    }
+}
+tasks.named('check') { dependsOn 'regressionTest', 'tradeRulesTest' }
+tasks.named('test') { enabled = false }
+apply from: '../qa/forge-probe.gradle'
+jar { finalizedBy 'reobfJar' }
