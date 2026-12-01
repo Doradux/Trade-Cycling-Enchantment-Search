@@ -47,19 +47,21 @@ For Fabric 1.20.1, run `./gradlew -p fabric-1.20.1 build` (Windows: `gradlew.bat
 
 The new catalogue is being ported from the manually tested Fabric 1.20.1 prototype. It lists local profession-specific trades, identifies the earliest known unlock tier, locks higher or unknown tiers and villagers with experience, and keeps exact enchantment search for librarians. The palette is sampled at runtime from the profession's job-site textures; missing data falls back to a neutral palette. Server-only or dynamic mod trades may not be fully discoverable on the client.
 
-- Fabric 1.20.1: user-confirmed runtime test.
-- Fabric: all 28 upstream targets (1.18.1 through 26.3, where upstream exists) have independent candidate JARs, verified against the official dependency, class version, mappings, metadata, translations, and SHA256. Only 1.20.1 has been manually runtime-tested.
-- Forge, NeoForge and Quilt: migration pending. Quilt support must be verified separately even when the dependency lists both Fabric and Quilt.
+- Fabric: 28/28 upstream targets compiled, packaged and startup-tested. Fabric 1.20.1 was additionally tested manually by the user. For the 26.x builds use the corrected [Fabric hotfix prerelease](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases/tag/v1.2.0-profession-fabric-26x-hotfix).
+- Forge: 27/27 upstream targets compiled and passed functional integrated-world QA with the exact production JARs. See [the runtime audit](docs/forge-runtime-audit.json) and [pinned upstream dependencies](docs/forge-targets.json). Forge 1.20.6 requires loader 50.0.8 because of upstream Trade Cycling network API incompatibility with later loaders. Other Forge loader builds were not exhaustively tested.
+- NeoForge and Quilt: profession-catalogue migration pending. Quilt support must be verified separately even when the dependency lists both Fabric and Quilt.
+
+Forge QA covers startup, farmer and librarian catalogues, higher-tier locks, exact offer matching, upstream cycling, collapse/expand, workstation palettes and clean shutdown. The isolated test world generator now uses superflat for faster execution. Tests do not establish exhaustive compatibility with every modded trade factory, resource pack or multiplayer server. Forge candidate JARs are validated locally; a separate release has not yet been published.
 
 Download the Fabric profession-catalogue candidates from [the separate Fabric prerelease](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases/tag/v1.2.0-profession-fabric). The JAR metadata remains 1.2.0; do not install it alongside an older JAR of this addon. See issue #3 for the complete migration matrix.
 
-## Supported releases
+## Previously published releases
 
 - Forge: 1.20.1, 1.21.1, 1.21.11
 - Fabric: 1.20.1, 1.20.2, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 - NeoForge: 1.21.1, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3
 
-All listed targets have passed a clean build and package checks. No Minecraft runtime testing was performed. Use the exact JAR for your Minecraft version and loader from [GitHub Releases](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases). Other targets are tracked in [issue #3](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/issues/3).
+The previously published releases listed here predate the profession-catalogue migration. See the migration status above for the newer runtime-tested candidates. Use the exact JAR for your Minecraft version and loader from [GitHub Releases](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/releases). Other targets are tracked in [issue #3](https://github.com/Doradux/Trade-Cycling-Enchantment-Search/issues/3).
 
 Build commands (Java 17 for 1.20.1–1.20.4; Java 21 for 1.20.5–1.21.11; Java 25 for 26.x):
 
