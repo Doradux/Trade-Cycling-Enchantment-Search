@@ -56,22 +56,29 @@ def main():
     mods=INSTANCE/'mods';mods.mkdir(exist_ok=True)
     for f in mods.glob('*.jar'):f.unlink()
     shutil.copy2(jar,mods/jar.name)
-    upstream=rt.get_json(f'https://api.modrinth.com/v2/version/{manifest["upstream_id"]}')
-    assert MC in upstream['game_versions'] and 'forge' in upstream['loaders']
-    seen=set()
-    def dep(v):
-        if v['id'] in seen:return
-        seen.add(v['id'])
-        assert MC in v['game_versions'] and 'forge' in v['loaders']
-        f=next(x for x in v['files'] if x.get('primary') and x['filename'].endswith('.jar'))
-        cached=rt.fetch(f['url'],BASE/'dependency-cache'/v['id']/f['filename'],f.get('hashes',{}))
+    if MC=='1.18.2':
+        assert manifest['upstream_id']=='CurseForge:3669601'
+        cached=PARENT/'forge-upstream'/TARGET['file']
+        assert rt.digest(cached,'sha512')==TARGET['sha512']
         shutil.copy2(cached,mods/cached.name)
-        for d in v.get('dependencies',[]):
-            if d['dependency_type']!='required':continue
-            if d.get('version_id'):dep(rt.get_json(f'https://api.modrinth.com/v2/version/{d["version_id"]}'))
-            else:raise RuntimeError('Unresolved required dependency '+str(d))
-    dep(upstream)
-    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-1.21.11' if MC=='1.21.11' else 'forge-pre120' if MC in ('1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt')
+        seen={manifest['upstream_id']}
+    else:
+        upstream=rt.get_json(f'https://api.modrinth.com/v2/version/{manifest["upstream_id"]}')
+        assert MC in upstream['game_versions'] and 'forge' in upstream['loaders']
+        seen=set()
+        def dep(v):
+            if v['id'] in seen:return
+            seen.add(v['id'])
+            assert MC in v['game_versions'] and 'forge' in v['loaders']
+            f=next(x for x in v['files'] if x.get('primary') and x['filename'].endswith('.jar'))
+            cached=rt.fetch(f['url'],BASE/'dependency-cache'/v['id']/f['filename'],f.get('hashes',{}))
+            shutil.copy2(cached,mods/cached.name)
+            for d in v.get('dependencies',[]):
+                if d['dependency_type']!='required':continue
+                if d.get('version_id'):dep(rt.get_json(f'https://api.modrinth.com/v2/version/{d["version_id"]}'))
+                else:raise RuntimeError('Unresolved required dependency '+str(d))
+        dep(upstream)
+    probe_root=ROOT if MC=='1.20.1' else ROOT/('forge-1.21.1' if MC in ('1.20.6','1.21','1.21.1') else 'forge-1.21.11' if MC=='1.21.11' else 'forge-pre120' if MC in ('1.18.2','1.19','1.19.1','1.19.2','1.19.3','1.19.4') else 'forge-nbt')
     shutil.copy2(probe_root/'build/libs/local-forge-runtime-probe-1.0.0.jar',mods/'local-forge-runtime-probe.jar')
     natives=INSTANCE/'natives';natives.mkdir(exist_ok=True)
     merged={}

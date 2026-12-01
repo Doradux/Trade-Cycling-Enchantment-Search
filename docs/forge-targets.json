@@ -184,6 +184,9 @@
   "1.18.2": {
     "forge": "40.3.0",
     "upstream_id": "CurseForge:3669601",
-    "upstream_version": "1.18.2-1.0.2"
+    "upstream_version": "1.18.2-1.0.2",
+    "file": "trade-cycling-forge-1.18.2-1.0.2.jar",
+    "sha512": "87d71703abbd4b8c30eb91e9277af59e962525443557dcf40ca951ed7e6e1fb637345a6de8e43c18ede5a9d6b578f7ea61b25c401de7e4e1be1d5b6a902483d4",
+    "source_url": "https://mediafilez.forgecdn.net/files/3669/601/trade-cycling-forge-1.18.2-1.0.2.jar"
   }
 }

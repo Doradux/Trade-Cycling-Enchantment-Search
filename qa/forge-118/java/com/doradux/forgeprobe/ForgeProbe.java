@@ -1,0 +1,204 @@
+package com.doradux.forgeprobe;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.lang.reflect.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
+
+import net.minecraft.client.gui.screens.inventory.MerchantScreen;
+
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.trading.MerchantOffers;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.common.Mod;
+
+/** Local QA only: create a disposable world, interact with actual villagers, validate addon state. */
+@Mod("doradux_forge_probe")
+public final class ForgeProbe {
+    private int phase, ticks, paletteFarmer;
+    private boolean done, spawned;
+    private Object absent;
+    private int attemptsBefore;
+    private final StringBuilder evidence = new StringBuilder();
+    public ForgeProbe() {
+        MinecraftForge.EVENT_BUS.register(this);
+        System.out.println("TC_FORGE_PROBE_REGISTERED");
+    }
+    private void note(String s) {
+        evidence.append(s).append('\n');
+        System.out.println("TC_FORGE_QA " + s);
+    }
+    private void next() { phase++; ticks=0; }
+    private void check(boolean ok,String message) {
+        if (!ok) throw new AssertionError(message);
+        note(message);
+    }
+    private static Object field(Object o,String name) throws Exception {
+        Field f=o.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(o);
+    }
+    private static Object call(Object o,String name,Class<?>[] types,Object... args) throws Exception {
+        Method m=o.getClass().getDeclaredMethod(name,types);m.setAccessible(true);return m.invoke(o,args);
+    }
+    private static Object value(Object o,String name) throws Exception {return call(o,name,new Class<?>[0]);}
+    private static List<?> catalog(Object screen) throws Exception {return (List<?>)field(screen,"catalog");}
+    private static ItemStack icon(Object e) throws Exception {return (ItemStack)value(e,"icon");}
+    private static int level(Object e) throws Exception {return (Integer)value(e,"level");}
+    private static boolean locked(Object screen,Object entry) throws Exception {
+        return (Boolean)call(screen,"entryLocked",new Class<?>[]{entry.getClass()},entry);
+    }
+    private static boolean contains(MerchantOffers offers,Object entry) throws Exception {
+        Class<?> c=Class.forName("com.doradux.tradesearchcycler.TradeCatalog");
+        Method m=c.getDeclaredMethod("contains",MerchantOffers.class,entry.getClass());m.setAccessible(true);
+        return (Boolean)m.invoke(null,offers,entry);
+    }
+    private void interact(Minecraft mc,VillagerProfession profession) {
+        var candidates=mc.level.getEntitiesOfClass(Villager.class,mc.player.getBoundingBox().inflate(8),
+                v->v.getVillagerData().getProfession()==profession);
+        if (!candidates.isEmpty()) {
+            mc.gameMode.interact(mc.player,candidates.get(0),InteractionHand.MAIN_HAND);
+            next();
+        }
+    }
+    private void select(Object screen,Object entry) throws Exception {
+        call(screen,"select",new Class<?>[]{entry.getClass()},entry);
+    }
+    @SubscribeEvent
+    public void screen(ScreenEvent.InitScreenEvent.Post event) {
+        System.out.println("TC_FORGE_SCREEN " + event.getScreen().getClass().getName());
+        if (event.getScreen().getClass().getName().equals("net.minecraftforge.client.gui.LoadingErrorScreen")) {
+            for (String name : List.of("modLoadErrors","modLoadWarnings")) {
+                try {System.out.println("TC_FORGE_"+name+" "+field(event.getScreen(),name));}
+                catch(Exception e){e.printStackTrace();}
+            }
+        }
+    }
+    @SubscribeEvent
+    public void tick(TickEvent.ClientTickEvent event) {
+        if(done || event.phase!=TickEvent.Phase.END)return;
+        Minecraft mc=Minecraft.getInstance();
+        try {
+            ticks++;
+            if(ticks>1000)throw new IllegalStateException("Timed out in QA phase "+phase+" screen "+mc.screen);
+            switch(phase) {
+                case 0 -> {
+                    if(!(mc.screen instanceof TitleScreen)) {ticks=0;return;}
+                    if(ticks<100)return;
+                    for(String name:List.of("TradeCatalog","TradePalette","TradeRules","SearchMerchantScreen","ForgeTradeListings","MerchantContext"))
+                        Class.forName("com.doradux.tradesearchcycler."+name,true,getClass().getClassLoader());
+                    check(ModList.get().isLoaded("trade_cycling")&&ModList.get().isLoaded("trade_search_cycler"),"TITLE_SCREEN_100_TICKS_AND_ADDON_CLASSES_LOADED");
+                    Files.writeString(Path.of("runtime-probe-startup.txt"),evidence.toString());
+                    next();
+
+                }
+                case 1 -> {
+                    var settings = new net.minecraft.world.level.LevelSettings(
+                        "TradeCycling Forge QA",
+                        net.minecraft.world.level.GameType.CREATIVE, false,
+                        net.minecraft.world.Difficulty.PEACEFUL, true,
+                        new net.minecraft.world.level.GameRules(),
+                        net.minecraft.world.level.DataPackConfig.DEFAULT);
+                    var registry = net.minecraft.core.RegistryAccess.builtinCopy();
+                    var options = net.minecraft.world.level.levelgen.WorldGenSettings.create(registry,
+                        new net.minecraft.server.dedicated.DedicatedServerProperties.WorldGenProperties(
+                            "71231", new com.google.gson.JsonObject(), false, "flat"));
+                    next();
+                    mc.createLevel("TradeCycling-QA-" + System.currentTimeMillis(), settings, registry, options);
+                }
+                case 2 -> {
+                    if(mc.player==null||mc.level==null||mc.screen!=null||mc.getSingleplayerServer()==null)return;
+                    var server=mc.getSingleplayerServer();
+                    check(server.overworld().getChunkSource().getGenerator() instanceof
+                        net.minecraft.world.level.levelgen.FlatLevelSource,
+                        "Superflat world generator verified");
+                    var uuid=mc.player.getUUID();
+                    server.execute(()->{
+                        var player=server.getPlayerList().getPlayer(uuid);
+                        if(player==null)return;
+                        var source=player.createCommandSourceStack().withPermission(4);
+                        server.getCommands().performCommand(source,"gamerule doMobSpawning false");
+                        server.getCommands().performCommand(source,"time set day");
+                        server.getCommands().performCommand(source,"summon villager ~2 ~ ~ {VillagerData:{profession:\"minecraft:farmer\",level:1,type:\"minecraft:plains\"},NoAI:1b,PersistenceRequired:1b}");
+                        server.getCommands().performCommand(source,"summon villager ~-2 ~ ~ {VillagerData:{profession:\"minecraft:librarian\",level:1,type:\"minecraft:plains\"},NoAI:1b,PersistenceRequired:1b}");
+                    });
+                    next();
+                }
+                case 3 -> {if(ticks>=40)interact(mc,VillagerProfession.FARMER);}
+                case 4 -> {
+                    if(!(mc.screen instanceof MerchantScreen merchant)||ticks<30)return;
+                    check(merchant.getClass().getName().endsWith(".SearchMerchantScreen"),"Farmer opened actual addon merchant screen");
+                    var entries=catalog(merchant);
+                    check(!entries.isEmpty(),"Farmer catalogue populated");
+                    Object carrot=null,existing=null;
+                    for(Object e:entries) {
+                        check(!icon(e).is(Items.ENCHANTED_BOOK),"Farmer entry is not enchanted book");
+                        if(icon(e).is(Items.GOLDEN_CARROT))carrot=e;
+                        if(level(e)==1&&contains(merchant.getMenu().getOffers(),e))existing=e;
+                        if(level(e)==1&&!contains(merchant.getMenu().getOffers(),e))absent=e;
+                    }
+                    check(carrot!=null&&level(carrot)>1&&locked(merchant,carrot),"Golden carrot locked at higher tier");
+                    check(existing!=null,"Known level-one offer found");
+                    paletteFarmer=(Integer)field(field(merchant,"palette"),"accent");
+                    check(paletteFarmer!=0x668576,"Farmer workstation palette sampled");
+                    EditBox search=(EditBox)field(merchant,"search");
+                    search.setValue("golden carrot");
+                    check(((List<?>)field(merchant,"filtered")).size()>0,"Farmer search matches golden carrot");
+                    search.setValue("");
+                    select(merchant,existing);
+                    check((Boolean)field(merchant,"found")&&!(Boolean)field(merchant,"running"),"Existing exact offer stops cycling");
+                    if(absent==null)throw new IllegalStateException("No absent novice offer for packet test");
+                    select(merchant,absent);
+                    next();
+                }
+                case 5 -> {
+                    if(!(mc.screen instanceof MerchantScreen merchant))throw new IllegalStateException("Merchant closed unexpectedly");
+                    if(ticks<40)return;
+                    int attempts=(Integer)value(field(merchant,"gate"),"attempts");
+                    check(attempts>0,"Cycle request sent through real upstream connection");
+                    call(merchant,"togglePanel",new Class<?>[0]);
+                    check(!(Boolean)field(merchant,"running")&&!(Boolean)field(merchant,"panelOpen"),"Collapse stops automatic cycling");
+                    attemptsBefore=attempts;
+                    next();
+                }
+                case 6 -> {
+                    if(!(mc.screen instanceof MerchantScreen merchant)||ticks<20)return;
+                    check((Integer)value(field(merchant,"gate"),"attempts")==attemptsBefore,"No new requests while collapsed");
+                    call(merchant,"togglePanel",new Class<?>[0]);
+                    check((Boolean)field(merchant,"panelOpen"),"Expand restores catalogue");
+                    merchant.onClose();
+                    next();
+                }
+                case 7 -> {if(ticks>=20&&mc.screen==null)interact(mc,VillagerProfession.LIBRARIAN);}
+                case 8 -> {
+                    if(!(mc.screen instanceof MerchantScreen merchant)||ticks<40)return;
+                    check(merchant.getClass().getName().endsWith(".SearchMerchantScreen"),"Librarian opened actual addon screen");
+                    int books=0;boolean noviceBook=false;
+                    for(Object e:catalog(merchant)) {
+                        if(icon(e).is(Items.ENCHANTED_BOOK)){books++;if(level(e)==1&&!locked(merchant,e))noviceBook=true;}
+                    }
+                    check(books>1&&noviceBook,"Librarian has distinct novice enchanted books");
+                    check((Integer)field(field(merchant,"palette"),"accent")!=paletteFarmer,"Profession workstation palette differs");
+                    merchant.onClose();
+                    check(mc.getSingleplayerServer()!=null,"Isolated singleplayer world only");
+                    Files.writeString(Path.of("runtime-probe-pass.txt"),evidence.toString());
+                    done=true;
+                }
+            }
+        } catch(Throwable t) {
+            done=true;t.printStackTrace();
+            try{Files.writeString(Path.of("runtime-probe-fail.txt"),"phase "+phase+": "+t+"\n"+evidence);}catch(Exception ignored){}
+        }
+    }
+}

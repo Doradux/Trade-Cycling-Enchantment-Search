@@ -2,6 +2,12 @@
   "total": 27,
   "passed": [
     {
+      "minecraft": "1.18.2",
+      "forge": "40.3.0",
+      "sha256": "300f4a25e32fa0c5a5d8a0e7fdfe728b3d4e1995e6a6ff6cdc32cdd0faca2643",
+      "seconds": 43.5
+    },
+    {
       "minecraft": "1.19",
       "forge": "41.1.0",
       "sha256": "867990d68864af4c2686d4896cd1a831035ce3dade04d5804588101b328163c4",
@@ -81,7 +87,6 @@
     }
   ],
   "pending": [
-    "1.18.2",
     "1.21.3",
     "1.21.4",
     "1.21.5",
